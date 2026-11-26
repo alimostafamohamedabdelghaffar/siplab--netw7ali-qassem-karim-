@@ -15,3 +15,5 @@ flowchart LR
     P2 -- "REGISTER / INVITE (UDP 5060)" --> AST
     P1 <-. "RTP audio (via PBX)" .-> AST
 ```
+
+Addresses shown are from the home Wi-Fi test (11/15/2026). The phone-hotspot test (11/14 and 11/17/2026) used the VM at 172.20.10.4.
