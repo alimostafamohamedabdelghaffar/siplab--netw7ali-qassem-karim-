@@ -58,7 +58,7 @@ its skills, and give graders an identical checklist to score against.
 | C9 | At least one voice session per configured user is documented | P2 | | ☐ | user1 and user3 done; user2, user4, user5 pending |
 | C10 | Instant messaging works between two users in both directions | P2 | **gate** | ☐ | admin→user1 succeeded (202); the other two directions pending |
 | C11 | Registration flow is captured and explained, including the digest challenge and the granted expiry, with RFC references and frame numbers | P2 | **gate** | ☑ | `core-tests.md` (Registration C11); `pbx/registration-evidence/registration.evidence.tsv`, frames 1–4 and 25–26 |
-| C12 | Call setup and teardown are captured and explained, including the SDP offer/answer and the ACK, with RFC references and frame numbers | P2 | **gate** | ☐ | Not started |
+| C12 | Call setup and teardown are captured and explained, including the SDP offer/answer and the ACK, with RFC references and frame numbers | P2 | **gate** | ☑ | `core-tests.md` (Call setup and teardown C12); `pbx/registration-evidence/call-setup.evidence.tsv`, frames 1–7 |
 | C13 | At least one failed or rejected call is captured and its response code and cause are explained correctly | P2 | | ☐ | Evidence exists (488, 403); the SRTP cause is not yet confirmed |
 | C14 | Corpus is complete per [`delivery-plan.md`](./delivery-plan.md) *Required corpus composition*: every case has a test case, a sanitized capture (re-checked as in C6), an evidence table, and a truth file | P2 | | ☐ | Not started |
 
