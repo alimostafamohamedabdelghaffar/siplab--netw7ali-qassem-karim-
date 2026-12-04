@@ -45,24 +45,14 @@ Evidence table: `deliverables/pbx/registration-evidence/call-setup.evidence.tsv`
 | Frame | Direction | Message | What it means | RFC reference |
 |---|---|---|---|---|
 | 1 | PBX → user1 | INVITE with SDP offer (PCMU, PCMA, telephone-event 101; audio port 18772) | Call setup starts. The offer lists the media and codecs the caller can accept. | RFC 3261 §13.2.1 (Creating the Initial INVITE); RFC 3264 §5 (Generating the Initial Offer) |
-| 2 | user1 → PBX | 100 Trying | The INVITE was received. Provisional response, not a failure. | RFC 3261 §21.1.1 (verify) |
-| 3 | user1 → PBX | 180 Ringing | The callee is alerting. Provisional response. | RFC 3261 §21.1.2 (verify) |
+| 2 | user1 → PBX | 100 Trying | The INVITE was received. Provisional response, not a failure. | RFC 3261 §21.1.1 |
+| 3 | user1 → PBX | 180 Ringing | The callee is alerting. Provisional response. | RFC 3261 §21.1.2 |
 | 4 | user1 → PBX | 200 OK with SDP answer (PCMU, PCMA, telephone-event 101; audio port 57965) | Call answered. The answer picks a codec both sides support (PCMU/PCMA). | RFC 3264 §6 (Generating the Answer) |
-| 5 | PBX → user1 | ACK | Confirms the 200 OK. The session is established. | RFC 3261 §13.2.2.4 (2xx Responses; verify the ACK text) |
+| 5 | PBX → user1 | ACK | Confirms the 200 OK. The session is established. | RFC 3261 §13.2.2.4 (2xx Responses) |
 | 6 | user1 → PBX | BYE | user1 ends the call. | RFC 3261 §15.1 (Terminating a Session with a BYE Request) |
 | 7 | PBX → user1 | 200 OK (BYE) | Teardown is acknowledged. The dialog ends. | RFC 3261 §15.1 |
 
-The capture contains only the PBX-to-user1 leg. The admin leg is not captured, so the SDP answer comes from the PBX.
-
-
-Mode                 LastWriteTime         Length Name                                                                                                                 
-----                 -------------         ------ ----                                                                                                                 
-dar--l        11/26/2026   2:20 PM                01-setup                                                                                                             
--a----         12/3/2026   3:09 PM            625 call-setup.evidence.tsv                                                                                              
--a---l        11/15/2026  12:47 PM          60631 during call.png                                                                                                      
--a---l        11/15/2026  12:50 PM          44538 intiation.png                                                                                                        
--a---l        11/28/2026  11:35 PM            479 registration.evidence.tsv                                                                                            
--a---l        11/15/2026  12:46 PM          48770 termination.png           
+The capture contains only the PBX-to-user1 leg. The SDP answer in frame 4 comes from user1, the callee.
 
 
 ## Failed call (C13)
