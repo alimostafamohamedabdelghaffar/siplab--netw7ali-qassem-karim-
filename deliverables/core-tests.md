@@ -63,3 +63,20 @@ dar--l        11/26/2026   2:20 PM                01-setup
 -a---l        11/15/2026  12:50 PM          44538 intiation.png                                                                                                        
 -a---l        11/28/2026  11:35 PM            479 registration.evidence.tsv                                                                                            
 -a---l        11/15/2026  12:46 PM          48770 termination.png           
+
+
+## Failed call (C13)
+
+Evidence: `pbx/registration-evidence/call-fail.evidence.tsv`, frames 1–7 (capture `pbx/raw/call-fail.raw.pcapng`, not committed).
+
+| Frame | Direction | Message | What it shows | RFC reference |
+|---|---|---|---|---|
+| 1 | phone → PBX | INVITE to `sip:104`, no credentials | user1 starts a call to 104 | RFC 3261 §13.2.1 |
+| 2 | PBX → phone | 401 Unauthorized | the PBX challenges the INVITE with a digest challenge | RFC 3261 §22.2 |
+| 3 | phone → PBX | ACK | the phone acknowledges the 401 | RFC 3261 §17.1.1.3 |
+| 4 | phone → PBX | INVITE to `sip:104` with Authorization, username `user1` | the phone retries with credentials | RFC 3261 §22.4 |
+| 5 | PBX → phone | 100 Trying | the PBX has accepted the INVITE | RFC 3261 §21.1.1 |
+| 6 | PBX → phone | 404 Not Found | the call fails; the PBX returns 404 for 104 | RFC 3261 §21.4.4 |
+| 7 | phone → PBX | ACK | the phone acknowledges the final failure response | RFC 3261 §17.1.1.3 |
+
+The call failed with 404 Not Found. The dialplan routes 104 to user4 in the `internal` context, and user1 is also in `internal`. The capture does not show why the PBX returned 404.
