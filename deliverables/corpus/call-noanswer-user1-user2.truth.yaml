@@ -1,0 +1,15 @@
+# Ground truth — schema: siplab/schema/truth.schema.json
+# NEVER paste this file into the chat. It is used only to score the consolidated report.
+test_id: call-noanswer-user1-user2
+verdict: fail
+failure_stage: call_setup
+basis: INVITE to user2 (frame 6) rang (frame 8) but was not answered; 20.0 s later the PBX sent CANCEL
+  to user2 (frame 10) and 603 Decline to user1 (frame 11). The 603 reflects the dial timeout, not a decline
+  by user2.
+decisive_frames:
+- 6
+- 8
+- 10
+- 11
+expected_skills:
+- 02-call-flow

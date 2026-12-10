@@ -1,0 +1,16 @@
+# Ground truth — schema: siplab/schema/truth.schema.json
+# NEVER paste this file into the chat. It is used only to score the consolidated report.
+test_id: registration-user1
+verdict: pass
+failure_stage: none
+basis: REGISTER (frame 1) challenged with 401 (frame 2); credentialed REGISTER (frame 3) accepted with
+  200, Expires 3600 (frame 4). De-registration with Expires 0 (frame 25) accepted with 200 (frame 26).
+  The MESSAGE and PUBLISH traffic in frames 5-24 is outside the registration scope.
+decisive_frames:
+- 2
+- 3
+- 4
+- 25
+- 26
+expected_skills:
+- 01-registration

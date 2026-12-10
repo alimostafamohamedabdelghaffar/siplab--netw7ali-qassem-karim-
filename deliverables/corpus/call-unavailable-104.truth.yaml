@@ -1,0 +1,12 @@
+# Ground truth — schema: siplab/schema/truth.schema.json
+# NEVER paste this file into the chat. It is used only to score the consolidated report.
+test_id: call-unavailable-104
+verdict: fail
+failure_stage: routing
+basis: 'Credentialed INVITE to 104 (frame 4) answered with 404 Not Found (frame 6): user4 had no registered
+  contact (''pjsip show endpoint user4'' showed Unavailable with no contact).'
+decisive_frames:
+- 4
+- 6
+expected_skills:
+- 02-call-flow

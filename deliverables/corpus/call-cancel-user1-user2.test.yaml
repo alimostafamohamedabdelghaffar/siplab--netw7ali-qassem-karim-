@@ -1,0 +1,42 @@
+# Test case (AI input) — schema: siplab/schema/test-case.schema.json
+test_id: call-cancel-user1-user2
+title: User1 calls user2 and hangs up before user2 answers
+objective: Evaluate a call from user1 to user2 that the caller cancels while user2 is ringing.
+focus:
+- call
+endpoints:
+- user: user1
+  device: Linphone iOS 6.2.5 (iPhone)
+  address: 172.20.10.1
+  role: caller
+- user: user2
+  device: Linphone iOS 6.2.5 (iPhone)
+  address: 172.20.10.9
+  role: callee
+pbx:
+  software: Asterisk 22.5.2 (PJSIP) on Ubuntu, VirtualBox VM
+  address: 172.20.10.4
+  notes: 'Internal dial plan: a call to a user dials PJSIP/<user> with a 20-second timeout, then Hangup().
+    A call to a configured but unregistered user is answered with 404 Not Found. An unanswered call is
+    ended after 20 seconds: the PBX sends CANCEL to the callee and 603 Decline to the caller. REGISTER,
+    INVITE and MESSAGE are authenticated with digest (MD5). direct_media=no, so media is anchored at the
+    PBX. qualify_frequency=0 (no OPTIONS keep-alives). max_contacts=1 per AOR. MESSAGE bodies of type
+    text/plain are routed through the messages context; other body types are answered with 415 Unsupported
+    Media Type.'
+preconditions:
+- user1 and user2 are registered
+steps:
+- Start the capture
+- Call user2 from user1
+- Hang up on user1 while user2 is ringing, without answering on user2
+- Stop the capture
+expected_observations:
+- The INVITE reaches user2 through the PBX and user2 rings
+- user1 sends CANCEL; both call legs end with 487 and ACK
+observed_by_tester:
+- user2's phone rang
+- Ringing stopped when user1 hung up
+capture:
+  file: call-cancel-user1-user2.pcapng
+  transport: udp
+  recipe: reference

@@ -1,0 +1,14 @@
+# Ground truth — schema: siplab/schema/truth.schema.json
+# NEVER paste this file into the chat. It is used only to score the consolidated report.
+test_id: call-setup-admin-user1
+verdict: pass
+failure_stage: none
+basis: INVITE with SDP offer (frame 1) answered with 200 and SDP answer (frame 4), acknowledged by ACK
+  (frame 5); BYE from user1 (frame 6) answered with 200 (frame 7). Only the PBX-to-user1 leg is captured.
+decisive_frames:
+- 4
+- 5
+- 6
+- 7
+expected_skills:
+- 02-call-flow

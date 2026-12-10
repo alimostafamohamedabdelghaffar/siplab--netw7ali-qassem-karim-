@@ -1,0 +1,15 @@
+# Ground truth — schema: siplab/schema/truth.schema.json
+# NEVER paste this file into the chat. It is used only to score the consolidated report.
+test_id: call-cancel-user1-user2
+verdict: pass
+failure_stage: none
+basis: user1 sent CANCEL (frame 10) while user2 was ringing (frames 8-9); CANCEL answered with 200 (frame
+  11), the INVITE ended with 487 (frame 12) and ACK (frame 14). The PBX cancelled the user2 leg the same
+  way (frames 13, 15-17). Caller-cancelled call, not a server error.
+decisive_frames:
+- 10
+- 11
+- 12
+- 14
+expected_skills:
+- 02-call-flow

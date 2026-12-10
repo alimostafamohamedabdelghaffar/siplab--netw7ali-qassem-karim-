@@ -1,0 +1,20 @@
+# Ground truth — schema: siplab/schema/truth.schema.json
+# NEVER paste this file into the chat. It is used only to score the consolidated report.
+test_id: messaging-admin-user1
+verdict: fail
+failure_stage: messaging
+basis: 'Text messages: admin to user1 delivered by the PBX and answered with 200 (frames 1-2, 19-20);
+  user1 to admin challenged (frame 16) and accepted with 202 (frame 18), delivery confirmed by the tester.
+  Failure: every delivery and read notification (message/imdn+xml) and is-composing indication (application/im-iscomposing+xml)
+  from user1 is answered with 415 (frames 6, 10, 14, 24, 28).'
+decisive_frames:
+- 2
+- 18
+- 6
+- 10
+- 14
+- 20
+- 24
+- 28
+expected_skills:
+- 04-messaging
