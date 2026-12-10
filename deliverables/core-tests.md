@@ -59,14 +59,14 @@ The capture contains only the PBX-to-user1 leg. The SDP answer in frame 4 comes 
 
 Evidence: `pbx/registration-evidence/call-fail.evidence.tsv`, frames 1–7 (capture `pbx/raw/call-fail.raw.pcapng`, not committed).
 
-| Frame | Direction | Message | What it shows | RFC reference |
+| Frame | Direction | Message | What it means | RFC reference |
 |---|---|---|---|---|
 | 1 | phone → PBX | INVITE to `sip:104`, no credentials | user1 starts a call to 104 | RFC 3261 §13.2.1 |
 | 2 | PBX → phone | 401 Unauthorized | the PBX challenges the INVITE with a digest challenge | RFC 3261 §22.2 |
 | 3 | phone → PBX | ACK | the phone acknowledges the 401 | RFC 3261 §17.1.1.3 |
 | 4 | phone → PBX | INVITE to `sip:104` with Authorization, username `user1` | the phone retries with credentials | RFC 3261 §22.4 |
 | 5 | PBX → phone | 100 Trying | the PBX has accepted the INVITE | RFC 3261 §21.1.1 |
-| 6 | PBX → phone | 404 Not Found | the call fails; the PBX returns 404 for 104 | RFC 3261 §21.4.4 |
+| 6 | PBX → phone | 404 Not Found | the call fails; the PBX returns 404 for 104 | RFC 3261 §21.4.5 |
 | 7 | phone → PBX | ACK | the phone acknowledges the final failure response | RFC 3261 §17.1.1.3 |
 
-The call failed with 404 Not Found. The dialplan routes 104 to user4 in the `internal` context, and user1 is also in `internal`. The capture does not show why the PBX returned 404.
+The call failed with 404 Not Found because user4 had no registered device: `pjsip show endpoint user4` showed it as Unavailable with no contact. The dialplan routes 104 to user4 in the `internal` context (`Dial(PJSIP/user4,20)`), and with this dial plan Asterisk answers a call to a configured but unregistered user with 404, so this is a routing failure.

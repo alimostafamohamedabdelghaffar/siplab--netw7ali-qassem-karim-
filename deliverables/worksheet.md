@@ -50,7 +50,7 @@ its skills, and give graders an identical checklist to score against.
 | C1 | PBX service starts and is reachable from the client network | P1 | | ☑ | Clients register and call against the PBX |
 | C2 | All client devices used in C7–C8 register as configured users | P1 | | ☐ | Pending C8 (user2 device not yet tested in C8) |
 | C3 | One administrator and at least five user accounts are configured; registration requires authentication | P1 | | ☑ | Admin and user1–user5 in `pjsip.conf`; registration uses digest (see C11) |
-| C4 | Telephony and messaging services are configured (dial plan, messaging context); endpoints use `direct_media=no` | P1 | | ☐ | Not yet verified that `direct_media=no` is set on all endpoints |
+| C4 | Telephony and messaging services are configured (dial plan, messaging context); endpoints use `direct_media=no` | P1 | | ☑ | Dial plan `internal` (100–105, `Dial(PJSIP/<user>,20)` and `MessageSend`) in `pbx/registration-evidence/01-setup/c4-dialplan-internal.webp`; `message_context=messages`; `pjsip show endpoint` shows `direct_media: false` for admin and user1–user5 |
 | C5 | System and network diagram, component inventory with software versions, and reproducible setup notes are in `deliverables/pbx/` | P1 | | ☑ | `diagram.md`, `inventory.md`, `setup-notes.md` in `deliverables/pbx/` |
 | C6 | No passwords, digest responses, tokens, real phone numbers, or personal data appear in any submitted file; the corpus is re-checked under C14 | P1 | **gate** | ☐ | Open. Earlier screenshots in `registration-evidence/` show digest values in the `ms01` tag |
 | C7 | Mobile-to-desktop call: two-way audio confirmed by both parties, clean teardown, endpoints return to idle | P2 | **gate** | ☐ | Two calls succeeded; two-way audio and idle state not yet confirmed |
@@ -59,7 +59,7 @@ its skills, and give graders an identical checklist to score against.
 | C10 | Instant messaging works between two users in both directions | P2 | **gate** | ☐ | admin→user1 succeeded (202); the other two directions pending |
 | C11 | Registration flow is captured and explained, including the digest challenge and the granted expiry, with RFC references and frame numbers | P2 | **gate** | ☑ | `core-tests.md` (Registration C11); `pbx/registration-evidence/registration.evidence.tsv`, frames 1–4 and 25–26 |
 | C12 | Call setup and teardown are captured and explained, including the SDP offer/answer and the ACK, with RFC references and frame numbers | P2 | **gate** | ☑ | `core-tests.md` (Call setup and teardown C12); `pbx/registration-evidence/call-setup.evidence.tsv`, frames 1–7 |
-| C13 | At least one failed or rejected call is captured and its response code and cause are explained correctly | P2 | | ☐ | `core-tests.md` (Failed call C13); `pbx/registration-evidence/call-fail.evidence.tsv`, frames 1–7: 404 Not Found from the PBX. Cause not yet confirmed (dialplan routes 104 to user4; user4 registration state at call time unknown) |
+| C13 | At least one failed or rejected call is captured and its response code and cause are explained correctly | P2 | | ☑ | `core-tests.md` (Failed call C13); `pbx/registration-evidence/call-fail.evidence.tsv`, frames 1–7: 404 Not Found, user4 not registered (routing) |
 | C14 | Corpus is complete per [`delivery-plan.md`](./delivery-plan.md) *Required corpus composition*: every case has a test case, a sanitized capture (re-checked as in C6), an evidence table, and a truth file | P2 | | ☐ | Not started |
 
 Calls with an IP phone are encouraged and may be recorded as additional
