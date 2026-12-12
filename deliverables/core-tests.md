@@ -4,7 +4,9 @@
 
 | ID | Preconditions | Steps | Expected | Observed | Pass/Fail | Capture |
 | --- | --- | --- | --- | --- | --- | --- |
-| C7 | | | | | | |
+| C7 | admin registered on Linphone desktop (laptop); user2 registered on Linphone mobile | Call between user2 (phone) and admin (laptop); both talk; admin hangs up | Call connects, both parties hear each other, BYE ends the call, both endpoints return to idle | 12 Dec 2026: call connected, two-way audio confirmed by both parties, admin hung up, both clients returned to idle | Pass | None (tester observation); signaling of a desktop↔mobile call: `corpus/call-setup-admin-user1` |
+| C8 | user4 and user5 registered on two Linphone mobile devices | Call between user4 and user5; both talk; user4 hangs up | Call connects, both parties hear each other, BYE ends the call | 12 Dec 2026: call connected, two-way audio confirmed by both parties, user4 hung up, both phones returned to idle | Pass | None (tester observation) |
+| C9 | All users registered | One voice call per configured user | Every user completes at least one call | admin and user2 (C7), user4 and user5 (C8), user1 (C12, admin→user1), user3 (user1→user3, `pbx/registration-evidence/intiation.png`) | Pass | See the rows and files listed |
 
 ## Signaling walkthroughs
 
