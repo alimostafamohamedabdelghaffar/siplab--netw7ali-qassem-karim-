@@ -70,3 +70,20 @@ Evidence: `pbx/registration-evidence/call-fail.evidence.tsv`, frames 1–7 (capt
 | 7 | phone → PBX | ACK | the phone acknowledges the final failure response | RFC 3261 §17.1.1.3 |
 
 The call failed with 404 Not Found because user4 had no registered device: `pjsip show endpoint user4` showed it as Unavailable with no contact. The dialplan routes 104 to user4 in the `internal` context (`Dial(PJSIP/user4,20)`), and with this dial plan Asterisk answers a call to a configured but unregistered user with 404, so this is a routing failure.
+
+## Messaging (C10)
+
+Evidence table: `deliverables/corpus/messaging-admin-user1.evidence.tsv` (sanitized capture `deliverables/corpus/messaging-admin-user1.pcapng`). The capture runs on the laptop's Wi-Fi interface, so the PBX-to-user1 and user1-to-PBX legs are visible; the PBX-to-admin leg is not.
+
+| Frame | Direction | Message | What it means | RFC reference |
+|---|---|---|---|---|
+| 1 | PBX → user1 | MESSAGE from admin, `text/plain` | The PBX delivers admin's message to user1. | RFC 3428 (MESSAGE method) |
+| 2 | user1 → PBX | 200 OK | user1 received the message. | RFC 3428 |
+| 15 | user1 → PBX | MESSAGE to admin, `text/plain`, no credentials | user1 replies to admin. | RFC 3428 |
+| 16 | PBX → user1 | 401 Unauthorized | The PBX challenges the MESSAGE, as it does for REGISTER and INVITE. | RFC 3261 §22.2 |
+| 17 | user1 → PBX | MESSAGE with Authorization, username `user1` | user1 retries with credentials. | RFC 3261 §22.4 |
+| 18 | PBX → user1 | 202 Accepted | The PBX accepted the message for delivery to admin. | RFC 3428 |
+| 19 | PBX → user1 | MESSAGE from admin, `text/plain` | A second message from admin is delivered. | RFC 3428 |
+| 20 | user1 → PBX | 200 OK | user1 received it. | RFC 3428 |
+
+Both users saw the other's messages in their clients, so delivery to admin is confirmed by the tester. The `message/imdn+xml` (delivery and read notifications) and `application/im-iscomposing+xml` (typing indications) that user1 sends are answered with 415 Unsupported Media Type (frames 6, 10, 14, 24, 28; RFC 3261 §21.4.13): the PBX only routes `text/plain` bodies.
