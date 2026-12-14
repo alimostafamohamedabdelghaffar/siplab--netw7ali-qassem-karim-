@@ -4,6 +4,7 @@ title: User1 calls user2, who does not answer
 objective: Evaluate a call from user1 to user2 that rings without being answered.
 focus:
 - call
+- interworking
 endpoints:
 - user: user1
   device: Linphone iOS 6.2.5 (iPhone)
@@ -40,4 +41,4 @@ observed_by_tester:
 capture:
   file: call-noanswer-user1-user2.pcapng
   transport: udp
-  recipe: reference
+  recipe: reference+interworking
