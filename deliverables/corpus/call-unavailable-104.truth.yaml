@@ -10,3 +10,4 @@ decisive_frames:
 - 6
 expected_skills:
 - 02-call-flow
+- 08-isup-cause-mapping
