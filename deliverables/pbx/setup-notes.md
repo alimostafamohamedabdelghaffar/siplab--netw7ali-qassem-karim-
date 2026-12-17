@@ -17,6 +17,7 @@
 8. Each AOR has max_contacts=1. A second device for the same user gets 403 Forbidden, as happened with user2.
 9. The first dial plan used Dial only, and messages failed with "Cannot determine best translation path". The [internal] context now checks the channel type with GotoIf and routes messages with MessageSend.
 10. Linphone's Domain and Registrar URI must match the VM's current address. Update both in every client after changing networks.
+11. Busy handling: with call waiting on in Linphone, a second call to a user who was already in a call rang through instead of getting 486. Every extension in [internal] (100–105, admin, user1–user5) now checks `DEVICE_STATE(PJSIP/<user>)` before Dial() and `DIALSTATUS` after it; if the callee is INUSE or Dial() returns BUSY, `Busy(5)` sends 486 Busy Here to the caller. This also fixed extension 102, whose busy check came after Dial() and jumped to a missing `busy` label. See `extensions.conf`.
 
 ## Known messages
 - Asterisk logs `radcli: can't open /etc/radiusclient-ng/radiusclient.conf`. This is harmless: the RADIUS client library is not used in this project.
