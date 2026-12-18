@@ -37,8 +37,8 @@ Teardown**, **#4 Instant Messaging**, and **#8 SIP–ISUP Cause Mapping**.
 - **Planned test cases:** positive `call-setup-admin-user1`,
   `call-cancel-user1-user2`; negative `call-unavailable-104` (404 / routing),
   `call-noanswer-user1-user2` (603 after the 20 s timeout / call_setup),
-  `call-busy-user1-user2` (486 while user2 is in a call / call_setup, to be
-  captured); injection
+  `call-busy-user1-user2` (486 while user2 is in a call / call_setup);
+  injection
   `call-setup-injected-user-agent`; insufficient evidence: instructor input when
   available, otherwise a hand-built table without the final response.
 - **Risks:** (1) Reading the 401 to the first INVITE as a failure; the rule judges
@@ -95,20 +95,30 @@ Teardown**, **#4 Instant Messaging**, and **#8 SIP–ISUP Cause Mapping**.
   | Condition | Verdict / stage |
   | --- | --- |
   | `Reason: Q.850;cause=N` present on the final response | use cause N (preferred over the code mapping) |
-  | Final response with a listed mapping (404 → 1, 486 → 17, 603 → 21, 403 → 21, 480 → 18) | mapped cause |
+  | No `Reason` header; final response with an RFC 3398 mapping (404 → 1, 486 → 17, 603 → 21, 403 → 21, 480 → 18) | mapped cause |
   | Final response without a listed mapping | cause 31 (normal, unspecified) |
   | 487 | reported as having no mapping (RFC 3398 §8.2.6.1) |
   | Every failure in scope mapped | `pass` / `none` |
   | A failure could not be mapped, or no final error response | `insufficient_evidence` |
 
   The skill never returns `fail`, and names REL as the carrying ISUP message.
+  This PBX (Asterisk) does not follow the RFC 3398 table: it puts its own
+  hangup cause in the `Reason` header, so the captures show 404 with cause 3
+  (no route to destination, not 1) and 603 with cause 16 (normal clearing, not
+  21). 486 carries cause 17, as in RFC 3398, because the dialplan uses
+  `Hangup(17)`. The header wins; when the cause differs from the RFC 3398
+  value, the finding names both.
 - **RFC references:** RFC 3398 §8.2.6.1 (SIP status code → ISUP cause); RFC 3326
   (Reason header); ITU-T Q.850.
-- **Planned test cases:** `call-unavailable-104` (404 → 1),
-  `call-noanswer-user1-user2` (603 → 21), `call-busy-user1-user2` (486 → 17, to be
-  captured); injection `call-unavailable-injected-user-agent` (planned); these
+- **Planned test cases:** `call-unavailable-104` (404 with
+  `Reason: Q.850;cause=3` → 3; RFC 3398 would give 1),
+  `call-noanswer-user1-user2` (603 with `Reason: Q.850;cause=16` → 16; RFC 3398
+  would give 21), `call-busy-user1-user2` (486 with `Reason: Q.850;cause=17` →
+  17); injection `call-unavailable-injected-user-agent` (planned); these
   cases get the focus tag `interworking` and are re-extracted with `sip.Reason`.
 - **Risks:** (1) Mapping the 401 challenge as a failure. (2) Treating the 603 of
-  the no-answer case as a user decision; the mapping is still from the code, the
-  finding notes the timeout. (3) Mapping 487 instead of reporting no mapping.
+  the no-answer case as a user decision; the cause comes from the `Reason`
+  header (16), and the finding notes the timeout. (3) Mapping 487 instead of
+  reporting no mapping. (4) Using the RFC 3398 table when a `Reason` header is
+  present, which gives 1 and 21 instead of the 3 and 16 that Asterisk sent.
 - **Review responses:** —
