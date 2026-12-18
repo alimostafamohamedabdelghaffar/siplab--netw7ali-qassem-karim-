@@ -24,7 +24,7 @@ Teardown**, **#4 Instant Messaging**, and **#8 SIP–ISUP Cause Mapping**.
   | INVITE answered with 401/407, then a credentialed INVITE | not a failure; judge the retried INVITE |
   | CANCEL before answer, 200 (CANCEL), 487 to the INVITE, ACK | `pass` / `none` (caller-cancelled, not a server error) |
   | Final response for an unavailable callee as stated in `pbx.notes` (404 here, also 480, 503) | `fail` / `routing` |
-  | Callee busy: `486 Busy Here` to the caller's INVITE (sent by the PBX's `Busy()` when the callee is already in a call), then ACK | `fail` / `call_setup` |
+  | Callee busy: `486 Busy Here` to the caller's INVITE (sent by the PBX's `Hangup(17)`, with `Reason: Q.850;cause=17`, when the callee is already in a call), then ACK | `fail` / `call_setup` |
   | Callee rang (180) but the PBX ended the call at its dial timeout (PBX-sent CANCEL, error to the caller) | `fail` / `call_setup` |
   | 200 to INVITE retransmitted with no ACK | `fail` / `call_setup` |
   | 200 to BYE missing | `fail` / `teardown` |
