@@ -1,0 +1,46 @@
+# Test case (AI input) — schema: siplab/schema/test-case.schema.json
+test_id: call-busy-user1-user2
+title: User1 calls user2 while user2 is already in a call with admin
+objective: Evaluate a call from user1 to user2 that the PBX rejects because user2 is busy.
+focus:
+- call
+- interworking
+endpoints:
+- user: user1
+  device: Linphone iOS 6.2.5 (iPhone)
+  address: 192.168.178.175
+  role: caller
+- user: user2
+  device: Linphone (in a call with admin)
+  address: 192.168.178.178
+  role: callee
+- user: admin
+  device: Linphone (in a call with user2)
+  address: not in capture
+  role: other
+pbx:
+  software: Asterisk 22.5.2 (PJSIP) on Ubuntu, VirtualBox VM
+  address: 192.168.178.191
+  notes: 'Internal dial plan: a call to a user dials PJSIP/<user> with a 20-second timeout, then Hangup().
+    A call to a configured but unregistered user is answered with 404 Not Found. A call to a user whose device is already busy (any device state other than NOT_INUSE, UNAVAILABLE or UNKNOWN, e.g. INUSE or ONHOLD), or whose Dial() returns BUSY, is answered by the PBX with Busy(), which sends 486 Busy Here to the caller; calls by name (admin, user1-user5) go to the same numbered extensions. An unanswered call is
+    ended after 20 seconds: the PBX sends CANCEL to the callee and 603 Decline to the caller. REGISTER,
+    INVITE and MESSAGE are authenticated with digest (MD5). direct_media=no, so media is anchored at the
+    PBX. qualify_frequency=0 (no OPTIONS keep-alives). max_contacts=1 per AOR. MESSAGE bodies of type
+    text/plain are routed through the messages context; other body types are answered with 415 Unsupported
+    Media Type.'
+preconditions:
+- admin, user1 and user2 are registered
+- admin and user2 are in an established call
+steps:
+- Start the capture
+- While admin and user2 are in a call, call user2 from user1
+- Stop the capture after user1's call attempt ends
+expected_observations:
+- The PBX rejects user1's call to user2 because user2 is busy, without ringing user2
+observed_by_tester:
+- user1's call failed at once with a busy indication
+- user2's phone did not ring and the admin-user2 call continued
+capture:
+  file: call-busy-user1-user2.pcapng
+  transport: udp
+  recipe: reference+interworking
