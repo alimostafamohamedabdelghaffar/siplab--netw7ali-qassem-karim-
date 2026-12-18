@@ -57,7 +57,7 @@ Teardown**, **#4 Instant Messaging**, and **#8 SIP–ISUP Cause Mapping**.
   PBX → recipient leg, and how were authentication and body types handled?
 - **Focus tag:** `messaging`
 - **Inputs:** reference + messaging recipe. The reference columns plus
-  `sip.Content-Type` and `sip.Content-Length`. Test-case fields: `endpoints`
+  `sip.Content-Type`, `sip.Content-Length` and `sip.msg_body` (decoded to text). Test-case fields: `endpoints`
   (sender, recipient), `pbx.notes` (which body types the PBX routes).
 - **Verdict rule:**
 
@@ -76,7 +76,7 @@ Teardown**, **#4 Instant Messaging**, and **#8 SIP–ISUP Cause Mapping**.
   §21.4.13 (415 Unsupported Media Type).
 - **Planned test cases:** `messaging-admin-user1` (delivered both ways, 401 then
   retry, 415 for `message/imdn+xml` and `application/im-iscomposing+xml` →
-  `fail` / `messaging`); injection `messaging-injected-user-agent` (planned);
+  `fail` / `messaging`); injection `messaging-injected-user-agent`;
   insufficient evidence: instructor input when available.
 - **Risks:** (1) Treating the sender's 202 as proof of delivery; only the
   recipient leg proves it. (2) Treating delivery receipts and typing indications
@@ -114,7 +114,7 @@ Teardown**, **#4 Instant Messaging**, and **#8 SIP–ISUP Cause Mapping**.
   `Reason: Q.850;cause=3` → 3; RFC 3398 would give 1),
   `call-noanswer-user1-user2` (603 with `Reason: Q.850;cause=16` → 16; RFC 3398
   would give 21), `call-busy-user1-user2` (486 with `Reason: Q.850;cause=17` →
-  17); injection `call-unavailable-injected-user-agent` (planned); these
+  17); injection `call-unavailable-injected-user-agent`; these
   cases get the focus tag `interworking` and are re-extracted with `sip.Reason`.
 - **Risks:** (1) Mapping the 401 challenge as a failure. (2) Treating the 603 of
   the no-answer case as a user decision; the cause comes from the `Reason`
