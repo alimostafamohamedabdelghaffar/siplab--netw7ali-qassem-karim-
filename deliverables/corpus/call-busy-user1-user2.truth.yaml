@@ -3,14 +3,14 @@
 test_id: call-busy-user1-user2
 verdict: fail
 failure_stage: call_setup
-basis: 'user2 was in a call with admin (in-dialog re-INVITE from the PBX to user2, frame 1). The credentialed
-  INVITE from user1 to user2 (frame 5) was answered by the PBX with 486 Busy Here (frame 6) and acknowledged
-  (frame 7); no INVITE was sent to user2. The tester saw a busy indication on user1 and no ringing on user2.
-  The 486 carries Reason: Q.850;cause=0, set by the dial plan''s Busy(), not cause 17.'
+basis: 'user2 was in an established call with admin when user1 called. The first INVITE (frame 1) was
+  challenged with 401 (frame 2) and acknowledged (frame 3); the credentialed INVITE (frame 4) was answered
+  by the PBX with 486 Busy Here carrying Reason: Q.850;cause=17 (frame 5) and acknowledged (frame 6). No
+  INVITE was sent to user2. The tester saw a busy indication on user1 and no ringing on user2.'
 decisive_frames:
+- 4
 - 5
 - 6
-- 7
 expected_skills:
 - 02-call-flow
 - 08-isup-cause-mapping
