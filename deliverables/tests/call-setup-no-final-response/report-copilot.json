@@ -1,0 +1,63 @@
+{
+  "test_id": "call-setup-no-final-response",
+  "overall_verdict": "insufficient_evidence",
+  "overall_failure_stage": "unknown",
+  "coverage": "complete",
+  "gaps": [],
+  "summary": "Call setup is incomplete because the capture ends after the INVITE and ringing, with no final response.",
+  "plan": [
+    "02-call-flow"
+  ],
+  "findings": [
+    {
+      "skill": "02-call-flow",
+      "test_id": "call-setup-no-final-response",
+      "summary": "The call setup is incomplete because the capture ends after the INVITE and ringing, with no final response.",
+      "verdict": "insufficient_evidence",
+      "failure_stage": "unknown",
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "frame": 1,
+          "field": "sip.Method",
+          "value": "INVITE"
+        }
+      ],
+      "rfc_ref": [
+        "RFC 3261 §13",
+        "RFC 3261 §17.1.1"
+      ],
+      "next_check": "Repeat the capture so that it covers the call from the first INVITE to the final response and, for an answered call, the BYE and its response.",
+      "rationale": "Frame 1 contains the INVITE, frame 2 is a 100 provisional response, and frame 3 is a 180 provisional response; no final response to the deciding INVITE is present. Expected behavior is defined by RFC 3261 §13 and §17.1.1: an INVITE transaction should reach a final response. The capture does not contain enough rows to decide the call setup outcome.",
+      "call_legs": [
+        {
+          "call_id": "e0facd9f-01ea-4dea-a711-648a67120e49",
+          "role": "callee_leg",
+          "caller": "admin",
+          "callee": "user1",
+          "invite_frame": 1,
+          "challenge_frames": [],
+          "final_frame": null,
+          "final_status": null,
+          "ack_frame": null,
+          "cancel_frame": null,
+          "bye_frame": null,
+          "bye_final_frame": null,
+          "bye_final_status": null,
+          "outcome": "no_final_response"
+        }
+      ],
+      "call_outcome": "incomplete"
+    }
+  ],
+  "conflicts": [],
+  "facts": [
+    {
+      "frame": 1,
+      "field": "sip.Method",
+      "value": "INVITE"
+    }
+  ],
+  "interpretation": "AI interpretation: The evidence establishes only that an INVITE was sent and that the callee returned provisional responses. It does not establish the call setup outcome because no final response or subsequent teardown is captured.",
+  "next_check": "Repeat the capture so that it covers the call from the first INVITE to the final response and, for an answered call, the BYE and its response."
+}

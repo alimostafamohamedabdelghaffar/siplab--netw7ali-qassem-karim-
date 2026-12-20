@@ -1,0 +1,50 @@
+{
+  "test_id": "call-setup-no-final-response",
+  "overall_verdict": "insufficient_evidence",
+  "overall_failure_stage": "unknown",
+  "coverage": "complete",
+  "gaps": [],
+  "summary": "The only planned skill, #2, could not decide the call outcome because the table ends before a final response to the INVITE.",
+  "plan": ["02-call-flow"],
+  "findings": [
+    {
+      "skill": "02-call-flow",
+      "test_id": "call-setup-no-final-response",
+      "summary": "The PBX-to-user1 INVITE got 100 and 180 but no final response in the table, so the call outcome cannot be decided.",
+      "verdict": "insufficient_evidence",
+      "failure_stage": "unknown",
+      "confidence": 0.6,
+      "evidence": [
+        {"frame": 1, "field": "sip.Method", "value": "INVITE"}
+      ],
+      "rfc_ref": ["RFC 3261 §13", "RFC 3261 §17.1.1"],
+      "next_check": "Repeat the capture so that it covers the call from the first INVITE to the final response and, for an answered call, the BYE and its response.",
+      "rationale": "Callee leg (Call-ID e0facd9f-01ea-4dea-a711-648a67120e49): the PBX 172.20.10.4 sent an initial INVITE to user1 at 172.20.10.1 (frame 1, CSeq 26418); user1 answered with 100 (frame 2) and 180 (frame 3). The table ends there, 0.075125500 s after the first frame, with no final response, ACK, CANCEL, or BYE. Expected behavior: an INVITE transaction ends with a final response, a 2xx is confirmed with ACK (RFC 3261 §13), and an established call is ended with BYE and its 2xx (RFC 3261 §15); none of this can be judged from the rows present. Suspected cause: the capture was stopped while user1 was ringing, as the tester reported. No caller leg is in the table; the test case states that only the PBX-to-user1 leg is visible. No Call-IDs were ignored and no re-INVITEs were seen.",
+      "call_legs": [
+        {
+          "call_id": "e0facd9f-01ea-4dea-a711-648a67120e49",
+          "role": "callee_leg",
+          "caller": "admin",
+          "callee": "user1",
+          "invite_frame": 1,
+          "challenge_frames": [],
+          "final_frame": null,
+          "final_status": null,
+          "ack_frame": null,
+          "cancel_frame": null,
+          "bye_frame": null,
+          "bye_final_frame": null,
+          "bye_final_status": null,
+          "outcome": "no_final_response"
+        }
+      ],
+      "call_outcome": "incomplete"
+    }
+  ],
+  "conflicts": [],
+  "facts": [
+    {"frame": 1, "field": "sip.Method", "value": "INVITE"}
+  ],
+  "interpretation": "AI interpretation: According to skill #2, the PBX sent an INVITE to user1 and user1 replied with 100 and 180, but the table holds no final response. Whether the call was answered, rejected, or cancelled therefore cannot be decided. Suspected cause: the capture was stopped while user1 was ringing, as the tester reported. This result shows neither a success nor a failure of the call.",
+  "next_check": "Repeat the capture so that it covers the call from the first INVITE to the final response and, for an answered call, the BYE and its response."
+}
