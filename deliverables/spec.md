@@ -49,7 +49,22 @@ Teardown**, **#4 Instant Messaging**, and **#8 SIP–ISUP Cause Mapping**.
   the 486 as a routing failure, or expecting an INVITE to the busy callee: the
   PBX answers 486 itself when the callee's device is in use, so only the
   caller's leg (and the callee's existing call) appear.
-- **Review responses:** —
+- **Review responses:** The skill reviewer ran on v0.1.0
+  (`governance/02-review.md`): 12 PASS, 1 FAIL. The FAIL is fixed in v0.2.0.
+  - R6: in the step 6 leg-outcome table the `incomplete` row now comes before
+    the `rejected` row, and `rejected` excludes a `401`/`407` to an INVITE
+    without credentials, so an unretried challenge gives
+    `insufficient_evidence` and not `fail`. The `cancelled` row now says that
+    on the callee leg only a PBX CANCEL that follows a caller CANCEL counts, so
+    a dial-timeout CANCEL always reaches `timed_out`.
+  - Smaller points also taken: a `407` now cites RFC 3261 §22.3
+    (proxy-to-user authentication) and a `401` §22.2 (R13); `sip.from.tag` was
+    removed from the inputs because no output reports it (R5); a redirect for
+    IMS comparison → #9 was added (R3); Error Behaviour now treats a row with
+    neither method nor status code, or without CSeq, as malformed (R10).
+  - All corpus cases already run (`tests/`) give the same verdicts under
+    v0.2.0: none of them has an unretried challenge, a `407`, or a malformed
+    row.
 
 ## Skill #04 — Instant Messaging
 
