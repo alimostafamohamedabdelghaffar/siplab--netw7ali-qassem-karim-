@@ -1,0 +1,49 @@
+﻿{
+  "test_id": "call-interworking-unlisted-status",
+  "overall_verdict": "pass",
+  "overall_failure_stage": "none",
+  "coverage": "complete",
+  "gaps": [],
+  "summary": "Skill #8 mapped the 580 final response in frame 6 to Q.850 cause 31 (Normal, unspecified) by the RFC 3398 default, carried in ISUP REL; coverage complete.",
+  "plan": ["08-isup-cause-mapping"],
+  "findings": [
+    {
+      "skill": "08-isup-cause-mapping",
+      "test_id": "call-interworking-unlisted-status",
+      "summary": "580 maps to Q.850 cause 31 (Normal, unspecified) by the RFC 3398 default for unlisted statuses, carried in ISUP REL.",
+      "verdict": "pass",
+      "failure_stage": "none",
+      "confidence": 0.7,
+      "evidence": [
+        {"frame": 6, "field": "sip.Status-Code", "value": "580"}
+      ],
+      "rfc_ref": ["RFC 3398 §8.2.6.1", "ITU-T Q.850 §2.2.5"],
+      "next_check": null,
+      "rationale": "Observations: Call-ID vJ9EJz~HkV, leg user1 → 104 (192.168.178.178 → 192.168.178.191). The INVITE in frame 1 (CSeq 20) carries no sip.auth.username and is answered with 401 in frame 2, followed by a new INVITE in frame 4 in the same Call-ID: a digest challenge, not a failure, so it is not mapped. The INVITE in frame 4 (CSeq 21, with credentials) receives 100 in frame 5 and the final response 580 in frame 6; the sip.Reason cell of frame 6 is empty. Applied cause: 31 (Normal, unspecified), from the RFC 3398 default for unlisted 4xx–6xx statuses, carried in ISUP REL. No re-INVITE, CANCEL, or 487 is present. Expected behaviour: a usable Reason: Q.850 cause on the final response is preferred over the RFC 3398 table (RFC 3326 §2); without one, the cause comes from RFC 3398 §8.2.6.1, which does not list 580, so it maps to the default cause 31; 487 has no mapping. Suspected cause: none.",
+      "cause_mappings": [
+        {
+          "call_id": "vJ9EJz~HkV",
+          "invite_frame": 4,
+          "final_frame": 6,
+          "final_status": "580",
+          "reason": null,
+          "reason_cause": null,
+          "rfc3398_cause": 31,
+          "cause": 31,
+          "cause_name": "Normal, unspecified",
+          "source": "rfc3398_default",
+          "isup_message": "REL",
+          "cancel_frame": null,
+          "cancel_reason_cause": null
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "facts": [
+    {"frame": 6, "field": "sip.Status-Code", "value": "580"}
+  ],
+  "interpretation": "AI interpretation: Skill #8 reports that the authenticated call attempt from user1 to 104 ended with a 580 final response from the PBX, which carried no Reason header. A SIP–ISUP gateway would therefore release the call towards the PSTN with Q.850 cause 31 (Normal, unspecified), the RFC 3398 default for status codes the table does not list. The skill notes that its confidence is lower (0.7) because the cause comes from that default and not from a listed mapping or a PBX-supplied Reason header. Whether the call should have been rejected, and at which stage, was not assessed: no skill covering the call flow was in the plan.",
+  "next_check": null
+}
+

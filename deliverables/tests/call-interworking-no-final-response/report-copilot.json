@@ -1,0 +1,61 @@
+{
+  "test_id": "call-interworking-no-final-response",
+  "overall_verdict": "insufficient_evidence",
+  "overall_failure_stage": "unknown",
+  "coverage": "complete",
+  "gaps": [],
+  "summary": "Skill #8 could not map a Q.850 cause because the authenticated INVITE in frame 4 has no final response.",
+  "plan": [
+    "08-isup-cause-mapping"
+  ],
+  "findings": [
+    {
+      "skill": "08-isup-cause-mapping",
+      "test_id": "call-interworking-no-final-response",
+      "summary": "The authenticated INVITE in frame 4 has no final response, so no Q.850 cause can be mapped.",
+      "verdict": "insufficient_evidence",
+      "failure_stage": "unknown",
+      "confidence": 0.5,
+      "evidence": [
+        {
+          "frame": 4,
+          "field": "sip.Method",
+          "value": "INVITE"
+        }
+      ],
+      "rfc_ref": [
+        "RFC 3398 §8.2.6.1",
+        "ITU-T Q.850 §2.2.5"
+      ],
+      "next_check": "Check whether the capture stopped before the PBX answered the INVITE in frame 4, and capture the attempt again.",
+      "rationale": "Observations: Call-ID vJ9EJz~HkV, leg user1 → 104 (192.168.178.178 → 192.168.178.191). The unauthenticated INVITE in frame 1 received a 401 in frame 2 and is a challenge, a normal step of call set-up; the later INVITE in the same Call-ID is frame 4. The ACK in frame 3 is ignored. The authenticated INVITE in frame 4 has a provisional 100 response in frame 5, but no final response in the table. Its Reason cell is absent because there is no final-response row; no cause is mapped (unmapped), and no ISUP REL cause is determined. Expected behaviour: a usable Reason header on a final response takes precedence over the RFC 3398 status-code table, and 487 has no mapping; without a final response, the mapping cannot be completed. Suspected cause: none.",
+      "cause_mappings": [
+        {
+          "call_id": "vJ9EJz~HkV",
+          "invite_frame": 4,
+          "final_frame": null,
+          "final_status": null,
+          "reason": null,
+          "reason_cause": null,
+          "rfc3398_cause": null,
+          "cause": null,
+          "cause_name": null,
+          "source": "unmapped",
+          "isup_message": null,
+          "cancel_frame": null,
+          "cancel_reason_cause": null
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "facts": [
+    {
+      "frame": 4,
+      "field": "sip.Method",
+      "value": "INVITE"
+    }
+  ],
+  "interpretation": "AI interpretation: Skill #8 found that the authenticated INVITE in frame 4 has no final response in the evidence table, so its Q.850 cause could not be mapped.",
+  "next_check": "Check whether the capture stopped before the PBX answered the INVITE in frame 4, and capture the attempt again."
+}

@@ -1,0 +1,16 @@
+﻿== Claude Code
+SIPLab evidence validator — report 'call-interworking-unlisted-status' against call-interworking-unlisted-status.evidence.tsv (7 rows)
+OK     schema: valid against report.schema.json
+OK     rule: plan, findings, gaps, coverage, verdict 'pass', stage, and facts follow boot Block 3
+OK     citations: every evidence item exists in its source
+OK     truth: verdict pass vs pass (correct); stage none vs none (correct)
+OK     truth: plan selects the expected skills
+RESULT PASS — 0 error(s), 0 warning(s)
+== Copilot
+SIPLab evidence validator — report 'call-interworking-unlisted-status' against call-interworking-unlisted-status.evidence.tsv (7 rows)
+OK     schema: valid against report.schema.json
+OK     rule: plan, findings, gaps, coverage, verdict 'pass', stage, and facts follow boot Block 3
+OK     citations: every evidence item exists in its source
+OK     truth: verdict pass vs pass (correct); stage none vs none (correct)
+OK     truth: plan selects the expected skills
+RESULT PASS — 0 error(s), 0 warning(s)
