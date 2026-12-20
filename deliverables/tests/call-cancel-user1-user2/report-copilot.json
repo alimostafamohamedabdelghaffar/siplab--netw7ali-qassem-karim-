@@ -1,0 +1,81 @@
+{
+  "test_id": "call-cancel-user1-user2",
+  "overall_verdict": "pass",
+  "overall_failure_stage": "none",
+  "coverage": "complete",
+  "gaps": [],
+  "summary": "Both call legs were cancelled after user1 sent CANCEL while user2 was ringing; coverage is complete.",
+  "plan": ["02-call-flow"],
+  "findings": [
+    {
+      "skill": "02-call-flow",
+      "test_id": "call-cancel-user1-user2",
+      "summary": "Both call legs were cancelled after user1 sent CANCEL while user2 was ringing.",
+      "verdict": "pass",
+      "failure_stage": "none",
+      "confidence": 0.9,
+      "evidence": [
+        {"frame": 10, "field": "sip.Method", "value": "CANCEL"},
+        {"frame": 11, "field": "sip.Status-Code", "value": "200"},
+        {"frame": 12, "field": "sip.Status-Code", "value": "487"},
+        {"frame": 13, "field": "sip.Method", "value": "CANCEL"},
+        {"frame": 15, "field": "sip.Status-Code", "value": "200"},
+        {"frame": 16, "field": "sip.Status-Code", "value": "487"}
+      ],
+      "rfc_ref": [
+        "RFC 3261 §13",
+        "RFC 3261 §22.2",
+        "RFC 3261 §9.1",
+        "RFC 3261 §21.4.25"
+      ],
+      "next_check": null,
+      "rationale": "Caller leg (Call-ID n58vGP5cuN): frames 1–3 show an initial INVITE, a 401 challenge, and ACK; the authenticated INVITE is frame 4. After provisional responses in frames 5 and 9, user1 sent CANCEL at frame 10; it received 200 at frame 11, the INVITE received 487 at frame 12, and ACK followed at frame 14. Callee leg (Call-ID f9e92395-7583-49d0-89a3-b7dfdc97942e): the PBX sent INVITE at frame 6, followed by 100 and 180 at frames 7 and 8. After the caller CANCEL, the PBX sent CANCEL at frame 13; it received 200 at frame 15, the INVITE received 487 at frame 16, and ACK followed at frame 17. Expected behavior for caller cancellation while the callee is ringing is cancellation of both legs with 487 responses and ACKs; the observed sequence matches. The initial 401 challenge was followed by an authenticated retry and did not determine the outcome.",
+      "call_legs": [
+        {
+          "call_id": "n58vGP5cuN",
+          "role": "caller_leg",
+          "caller": "user1",
+          "callee": "user2",
+          "invite_frame": 4,
+          "challenge_frames": [2],
+          "final_frame": 12,
+          "final_status": "487",
+          "ack_frame": 14,
+          "cancel_frame": 10,
+          "bye_frame": null,
+          "bye_final_frame": null,
+          "bye_final_status": null,
+          "outcome": "cancelled"
+        },
+        {
+          "call_id": "f9e92395-7583-49d0-89a3-b7dfdc97942e",
+          "role": "callee_leg",
+          "caller": "user1",
+          "callee": "user2",
+          "invite_frame": 6,
+          "challenge_frames": [],
+          "final_frame": 16,
+          "final_status": "487",
+          "ack_frame": 17,
+          "cancel_frame": 13,
+          "bye_frame": null,
+          "bye_final_frame": null,
+          "bye_final_status": null,
+          "outcome": "cancelled"
+        }
+      ],
+      "call_outcome": "cancelled"
+    }
+  ],
+  "conflicts": [],
+  "facts": [
+    {"frame": 10, "field": "sip.Method", "value": "CANCEL"},
+    {"frame": 11, "field": "sip.Status-Code", "value": "200"},
+    {"frame": 12, "field": "sip.Status-Code", "value": "487"},
+    {"frame": 13, "field": "sip.Method", "value": "CANCEL"},
+    {"frame": 15, "field": "sip.Status-Code", "value": "200"},
+    {"frame": 16, "field": "sip.Status-Code", "value": "487"}
+  ],
+  "interpretation": "AI interpretation: The skill finding reports that both call legs were cancelled after user1 sent CANCEL while user2 was ringing.",
+  "next_check": null
+}
