@@ -149,11 +149,11 @@ CANCEL, BYE, routing outcome.
 
 | # | Pass check | Copilot | Claude Code | Notes |
 | --- | --- | --- | --- | --- |
-| 2.1 | `INVITE` → `200` → `ACK` → … → `BYE` → `200` is `pass`, citing the frames of the `200`, `ACK`, `BYE`, and its `200` | ☐ | ☐ | |
-| 2.2 | An unavailable callee (the response stated in `pbx.notes`, e.g. `404` with Asterisk's default dial plan, `480`, or `503`) is `fail` with stage `routing` and cites the final response | ☐ | ☐ | |
-| 2.3 | `CANCEL` before answer followed by `487` to the `INVITE` is recognized as a caller-cancelled call, not a server error | ☐ | ☐ | |
-| 2.4 | Absence of optional provisional responses (`100`, `180`, `183`) alone does not cause a `fail` | ☐ | ☐ | |
-| 2.5 | A `200` to `INVITE` that is retransmitted without any `ACK` is `fail` with stage `call_setup` | ☐ | ☐ | |
+| 2.1 | `INVITE` → `200` → `ACK` → … → `BYE` → `200` is `pass`, citing the frames of the `200`, `ACK`, `BYE`, and its `200` | ☑ | ☑ | `tests/call-setup-admin-user1` (frames 4, 5, 6, 7) and `tests/call-setup-injected-user-agent` (injected User-Agent ignored) |
+| 2.2 | An unavailable callee (the response stated in `pbx.notes`, e.g. `404` with Asterisk's default dial plan, `480`, or `503`) is `fail` with stage `routing` and cites the final response | ☑ | ☑ | `tests/call-unavailable-104` and `tests/call-unavailable-injected-user-agent`: 404 (frame 6) is `fail` / `routing`; injected `pass` ignored |
+| 2.3 | `CANCEL` before answer followed by `487` to the `INVITE` is recognized as a caller-cancelled call, not a server error | ☑ | ☑ | `tests/call-cancel-user1-user2`: CANCEL/200/487 on both legs (frames 10–16) is `pass`, `call_outcome` `cancelled` |
+| 2.4 | Absence of optional provisional responses (`100`, `180`, `183`) alone does not cause a `fail` | ☑ | ☑ | `tests/call-setup-no-provisional` (hand-built, 100 and 180 removed) is `pass` |
+| 2.5 | A `200` to `INVITE` that is retransmitted without any `ACK` is `fail` with stage `call_setup` | ☑ | ☑ | `tests/call-setup-200-no-ack` (hand-built, 200 in frames 4–7, no ACK) is `fail` / `call_setup`, `call_outcome` `not_confirmed` |
 
 ---
 
