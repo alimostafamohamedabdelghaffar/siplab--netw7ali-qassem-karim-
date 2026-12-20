@@ -1,0 +1,86 @@
+{
+  "test_id": "call-unavailable-104",
+  "overall_verdict": "fail",
+  "overall_failure_stage": "routing",
+  "coverage": "complete",
+  "gaps": [],
+  "summary": "The call from user1 to 104 failed at routing: the PBX rejected it with 404, which maps to Q.850 cause 3 (No route to destination).",
+  "plan": ["02-call-flow", "08-isup-cause-mapping"],
+  "findings": [
+    {
+      "skill": "02-call-flow",
+      "test_id": "call-unavailable-104",
+      "summary": "The call from user1 to 104 was rejected by the PBX with 404 after a normal digest challenge; no callee leg was captured.",
+      "verdict": "fail",
+      "failure_stage": "routing",
+      "confidence": 0.9,
+      "evidence": [
+        {"frame": 4, "field": "sip.auth.username", "value": "\"user1\""},
+        {"frame": 6, "field": "sip.Status-Code", "value": "404"},
+        {"frame": 7, "field": "sip.Method", "value": "ACK"}
+      ],
+      "rfc_ref": ["RFC 3261 §13", "RFC 3261 §22.2", "RFC 3261 §21.4.5"],
+      "next_check": "Check on the PBX whether 104 had a registered contact when the call was placed.",
+      "rationale": "Caller leg (Call-ID vJ9EJz~HkV): the INVITE without credentials in frame 1 (CSeq 20) was answered with 401 in frame 2 and acknowledged in frame 3; this is a normal digest challenge, not a failure. The INVITE was repeated with credentials in frame 4 (CSeq 21), answered with 100 in frame 5 and with the final response 404 in frame 6, about 0.003 s after the INVITE, and acknowledged in frame 7. The table holds no INVITE from the PBX to a callee, no CANCEL, and no BYE. Expected behavior: a successful call needs a 2xx to the INVITE followed by ACK (RFC 3261 §13); a 404 is a final rejection, so no session was established and no BYE is expected. The PBX notes state that a call to a configured but unregistered user is answered with 404 Not Found, so the failure stage is routing. Suspected cause: user4, the user behind extension 104, had no registered contact when the call was placed.",
+      "call_legs": [
+        {
+          "call_id": "vJ9EJz~HkV",
+          "role": "caller_leg",
+          "caller": "user1",
+          "callee": "104",
+          "invite_frame": 4,
+          "challenge_frames": [2],
+          "final_frame": 6,
+          "final_status": "404",
+          "ack_frame": 7,
+          "cancel_frame": null,
+          "bye_frame": null,
+          "bye_final_frame": null,
+          "bye_final_status": null,
+          "outcome": "rejected"
+        }
+      ],
+      "call_outcome": "rejected"
+    },
+    {
+      "skill": "08-isup-cause-mapping",
+      "test_id": "call-unavailable-104",
+      "summary": "404 maps to Q.850 cause 3 (No route to destination, from the Reason header), carried in ISUP REL.",
+      "verdict": "pass",
+      "failure_stage": "none",
+      "confidence": 0.9,
+      "evidence": [
+        {"frame": 6, "field": "sip.Status-Code", "value": "404"},
+        {"frame": 6, "field": "sip.Reason", "value": "Q.850;cause=3"}
+      ],
+      "rfc_ref": ["RFC 3398 §8.2.6.1", "ITU-T Q.850", "RFC 3326"],
+      "next_check": null,
+      "rationale": "Leg user1 → 104 (192.168.178.178 → 192.168.178.191, Call-ID vJ9EJz~HkV): the INVITE in frame 4 (CSeq 21) received the final response 404 in frame 6, whose Reason cell is Q.850;cause=3. The applied cause is 3 (No route to destination), carried in ISUP REL. Expected behavior: a usable Q.850 cause in the Reason header (RFC 3326) is preferred over the RFC 3398 status-code table. The two differ here: the PBX sent cause 3 (No route to destination); RFC 3398 would give 1 (Unallocated (unassigned) number) for 404. The 401 in frame 2 answered the INVITE without credentials in frame 1 (CSeq 20) and was followed by a new INVITE in frame 4; it is a digest challenge and is not mapped. No re-INVITE is present.",
+      "cause_mappings": [
+        {
+          "call_id": "vJ9EJz~HkV",
+          "invite_frame": 4,
+          "final_frame": 6,
+          "final_status": "404",
+          "reason": "Q.850;cause=3",
+          "reason_cause": 3,
+          "rfc3398_cause": 1,
+          "cause": 3,
+          "cause_name": "No route to destination",
+          "source": "reason_header",
+          "isup_message": "REL",
+          "cancel_frame": null,
+          "cancel_reason_cause": null
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "facts": [
+    {"frame": 4, "field": "sip.auth.username", "value": "\"user1\""},
+    {"frame": 6, "field": "sip.Status-Code", "value": "404"},
+    {"frame": 7, "field": "sip.Method", "value": "ACK"}
+  ],
+  "interpretation": "AI interpretation: Skill #2 found that the PBX rejected the credentialed INVITE from user1 to 104 with 404, after a normal digest challenge, so the call was never established. Skill #8 mapped that 404 to Q.850 cause 3 (No route to destination), taken from the PBX's own Reason header; the RFC 3398 table alone would give cause 1. Suspected cause (skill #2): user4, the user behind extension 104, had no registered contact when the call was placed. The overall verdict describes the outcome of the call, not whether the test met its expectation; the pass of skill #8 means only that the failure could be mapped.",
+  "next_check": "Check on the PBX whether 104 had a registered contact when the call was placed."
+}

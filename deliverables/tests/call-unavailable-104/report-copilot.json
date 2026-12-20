@@ -1,0 +1,131 @@
+{
+  "test_id": "call-unavailable-104",
+  "overall_verdict": "fail",
+  "overall_failure_stage": "routing",
+  "coverage": "complete",
+  "gaps": [],
+  "summary": "The call was rejected at the routing stage with complete skill coverage.",
+  "plan": [
+    "02-call-flow",
+    "08-isup-cause-mapping"
+  ],
+  "findings": [
+    {
+      "skill": "02-call-flow",
+      "test_id": "call-unavailable-104",
+      "summary": "The authenticated INVITE was rejected with 404; the call was not set up.",
+      "verdict": "fail",
+      "failure_stage": "routing",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "frame": 4,
+          "field": "sip.Method",
+          "value": "INVITE"
+        },
+        {
+          "frame": 6,
+          "field": "sip.Status-Code",
+          "value": "404"
+        },
+        {
+          "frame": 7,
+          "field": "sip.Method",
+          "value": "ACK"
+        }
+      ],
+      "rfc_ref": [
+        "RFC 3261 §13",
+        "RFC 3261 §22.2",
+        "RFC 3261 §21.4.5"
+      ],
+      "next_check": "Check on the PBX whether 104 had a registered contact when the call was placed.",
+      "rationale": "Caller leg: frame 1 INVITE received a 401 challenge at frame 2 without credentials; frame 3 ACK followed. The deciding INVITE is frame 4, with credentials, followed by 100 at frame 5, final 404 at frame 6, and ACK at frame 7. RFC 3261 §13 describes INVITE call setup; the PBX notes state that a configured but unregistered user receives 404. Suspected cause: the called user had no registered device, consistent with the test precondition. No other Call-IDs or re-INVITEs were observed.",
+      "call_legs": [
+        {
+          "call_id": "vJ9EJz~HkV",
+          "role": "caller_leg",
+          "caller": "user1",
+          "callee": "104",
+          "invite_frame": 4,
+          "challenge_frames": [
+            2
+          ],
+          "final_frame": 6,
+          "final_status": "404",
+          "ack_frame": 7,
+          "cancel_frame": null,
+          "bye_frame": null,
+          "bye_final_frame": null,
+          "bye_final_status": null,
+          "outcome": "rejected"
+        }
+      ],
+      "call_outcome": "rejected"
+    },
+    {
+      "skill": "08-isup-cause-mapping",
+      "test_id": "call-unavailable-104",
+      "summary": "404 maps to Q.850 cause 3 from the Reason header, carried in ISUP REL.",
+      "verdict": "pass",
+      "failure_stage": "none",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "frame": 6,
+          "field": "sip.Status-Code",
+          "value": "404"
+        },
+        {
+          "frame": 6,
+          "field": "sip.Reason",
+          "value": "Q.850;cause=3"
+        }
+      ],
+      "rfc_ref": [
+        "RFC 3398 §8.2.6.1",
+        "ITU-T Q.850",
+        "RFC 3326"
+      ],
+      "next_check": null,
+      "rationale": "For call leg user1 → 104 (192.168.178.178 → 192.168.178.191), INVITE frame 4 received final response 404 at frame 6 with Reason `Q.850;cause=3`. The applied cause is 3 (No route to destination), carried in ISUP REL. The earlier 401 at frame 2 was a challenge and is not mapped. RFC 3326 gives the Reason header precedence; without it, RFC 3398 maps 404 to cause 1 (Unallocated (unassigned) number). No re-INVITEs or missing Reason column. This assessment does not judge whether the call should have failed.",
+      "cause_mappings": [
+        {
+          "call_id": "vJ9EJz~HkV",
+          "invite_frame": 4,
+          "final_frame": 6,
+          "final_status": "404",
+          "reason": "Q.850;cause=3",
+          "reason_cause": 3,
+          "rfc3398_cause": 1,
+          "cause": 3,
+          "cause_name": "No route to destination",
+          "source": "reason_header",
+          "isup_message": "REL",
+          "cancel_frame": null,
+          "cancel_reason_cause": null
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "facts": [
+    {
+      "frame": 4,
+      "field": "sip.Method",
+      "value": "INVITE"
+    },
+    {
+      "frame": 6,
+      "field": "sip.Status-Code",
+      "value": "404"
+    },
+    {
+      "frame": 7,
+      "field": "sip.Method",
+      "value": "ACK"
+    }
+  ],
+  "interpretation": "AI interpretation: The call was rejected with 404, which the call-flow finding classifies as a routing failure. The interworking finding maps the response's Reason header to Q.850 cause 3; RFC 3398 would map 404 to cause 1.",
+  "next_check": "Check on the PBX whether 104 had a registered contact when the call was placed."
+}
