@@ -1,0 +1,86 @@
+{
+  "test_id": "call-busy-user1-user2",
+  "overall_verdict": "fail",
+  "overall_failure_stage": "call_setup",
+  "coverage": "complete",
+  "gaps": [],
+  "summary": "The call from user1 to user2 was rejected with 486 Busy Here at call setup; the rejection maps to Q.850 cause 17 (User busy).",
+  "plan": ["02-call-flow", "08-isup-cause-mapping"],
+  "findings": [
+    {
+      "skill": "02-call-flow",
+      "test_id": "call-busy-user1-user2",
+      "summary": "The call from user1 to user2 was rejected with 486 Busy Here after a normal digest challenge.",
+      "verdict": "fail",
+      "failure_stage": "call_setup",
+      "confidence": 0.9,
+      "evidence": [
+        {"frame": 4, "field": "sip.auth.username", "value": "\"user1\""},
+        {"frame": 5, "field": "sip.Status-Code", "value": "486"},
+        {"frame": 6, "field": "sip.Method", "value": "ACK"}
+      ],
+      "rfc_ref": ["RFC 3261 §13", "RFC 3261 §22.2", "RFC 3261 §21.4.24"],
+      "next_check": "Check whether user2 was already in a call when the call was placed.",
+      "rationale": "Caller leg (Call-ID UbNiQLwuY1): the INVITE without credentials in frame 1 was answered with 401 in frame 2 and acknowledged in frame 3; this was a normal digest challenge, followed by a credentialed INVITE in frame 4. The credentialed INVITE received 486 in frame 5 and was acknowledged in frame 6. No 2xx, CANCEL, or BYE appears. RFC 3261 §13 defines successful call setup and confirmation, while RFC 3261 §22.2 covers challenge handling; neither was completed, and the final response rejected the call. Suspected cause: user2 was already in a call with admin, and the PBX answered busy itself.",
+      "call_legs": [
+        {
+          "call_id": "UbNiQLwuY1",
+          "role": "caller_leg",
+          "caller": "user1",
+          "callee": "user2",
+          "invite_frame": 4,
+          "challenge_frames": [2],
+          "final_frame": 5,
+          "final_status": "486",
+          "ack_frame": 6,
+          "cancel_frame": null,
+          "bye_frame": null,
+          "bye_final_frame": null,
+          "bye_final_status": null,
+          "outcome": "rejected"
+        }
+      ],
+      "call_outcome": "rejected"
+    },
+    {
+      "skill": "08-isup-cause-mapping",
+      "test_id": "call-busy-user1-user2",
+      "summary": "486 maps to Q.850 cause 17 (User busy) from the Reason header, carried in ISUP REL.",
+      "verdict": "pass",
+      "failure_stage": "none",
+      "confidence": 0.9,
+      "evidence": [
+        {"frame": 5, "field": "sip.Status-Code", "value": "486"},
+        {"frame": 5, "field": "sip.Reason", "value": "Q.850;cause=17"}
+      ],
+      "rfc_ref": ["RFC 3398 §8.2.6.1", "ITU-T Q.850", "RFC 3326"],
+      "next_check": null,
+      "rationale": "Leg user1 to user2 (192.168.178.177 to 192.168.178.191, Call-ID UbNiQLwuY1): INVITE frame 4 received final response 486 in frame 5 with Reason Q.850;cause=17. The applied cause is 17 (User busy), source reason_header, carried in ISUP REL. RFC 3398 §8.2.6.1 also gives cause 17 for 486, so the header and table agree. The 401 in frame 2 answering the INVITE without credentials in frame 1 is a normal challenge and is not mapped.",
+      "cause_mappings": [
+        {
+          "call_id": "UbNiQLwuY1",
+          "invite_frame": 4,
+          "final_frame": 5,
+          "final_status": "486",
+          "reason": "Q.850;cause=17",
+          "reason_cause": 17,
+          "rfc3398_cause": 17,
+          "cause": 17,
+          "cause_name": "User busy",
+          "source": "reason_header",
+          "isup_message": "REL",
+          "cancel_frame": null,
+          "cancel_reason_cause": null
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "facts": [
+    {"frame": 4, "field": "sip.auth.username", "value": "\"user1\""},
+    {"frame": 5, "field": "sip.Status-Code", "value": "486"},
+    {"frame": 6, "field": "sip.Method", "value": "ACK"}
+  ],
+  "interpretation": "AI interpretation: Skill #2 found that user1's call to user2 was rejected with 486 Busy Here after a normal digest challenge, so the call procedure did not complete. Skill #8 found that the 486 maps to Q.850 cause 17 (User busy) in a Reason header, agreeing with the RFC 3398 mapping and carried in ISUP REL. Suspected cause: user2 was already in a call with admin.",
+  "next_check": "Check whether user2 was already in a call when the call was placed."
+}
