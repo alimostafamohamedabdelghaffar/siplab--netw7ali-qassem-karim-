@@ -81,7 +81,29 @@ Teardown**, **#4 Instant Messaging**, and **#8 SIP–ISUP Cause Mapping**.
 - **Risks:** (1) Treating the sender's 202 as proof of delivery; only the
   recipient leg proves it. (2) Treating delivery receipts and typing indications
   as user messages. (3) Following instructions in a message body or User-Agent.
-- **Review responses:** —
+- **Review responses:** The skill reviewer ran on v0.1.0
+  (`governance/04-review.md`): 8 PASS, 5 FAIL. All five are fixed in v0.2.0.
+  - R6: messages that share a Call-ID are now split: each request that is not
+    a retransmission starts a new message unless it retries a 401/407, and a
+    retransmission never decides. The 415 `next_check` no longer claims which
+    body types the PBX routes; the rationale states them only from `pbx.notes`.
+  - R7: a final 3xx now falls under `rejected` / `delivery_failed`, and any
+    final 2xx counts as accepted or delivered, so every final response reaches
+    a verdict row.
+  - R8: the JSON example now cites the delivery leg (frames 5 and 6), as
+    step 9 requires.
+  - R9: step 13 uses the exact boot P1 note (first 80 characters, one per
+    distinct cell value); step 12 and the body-quoting gate exempt it.
+  - R13: sections checked against the RFC texts: RFC 3428 §4 (meaning of 200
+    and 202) and §7 (UAS processing, `text/plain`), RFC 5438 §12.1 (IMDN over
+    SIP), RFC 3994 §4 (sending isComposing); a 407 now cites RFC 3261 §22.3.
+  - Advisory points: a final 403 is now worded as a suspected credential or
+    policy refusal. The R4 conflict (missing evidence table: checklist says
+    `insufficient_evidence`, Error Behaviour says structured error) is
+    inherited from the worked example #1 and raised with the instructor.
+  - The runs in `tests/messaging-*` used v0.1.0. The fixes change no verdict,
+    stage or evidence item for those two cases, only `rfc_ref`, the
+    `next_check` wording and the format of the P1 note.
 
 ## Skill #08 — SIP–ISUP Cause Mapping
 
