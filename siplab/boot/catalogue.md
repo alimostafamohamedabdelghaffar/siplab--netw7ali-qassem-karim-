@@ -29,7 +29,7 @@ and which file the operator pastes when it is dispatched.
 | # | Skill | Focus tag | Scope | Recipe | Extra output keys | Status | Prompt file |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Registration & Authentication | `registration` | REGISTER transactions, digest challenge and retry, granted expiry, de-registration, rejected credentials | reference | `registrations` | implemented | `skills/01-registration/SKILL.md` |
-| 2 | Call Setup & Teardown | `call` | INVITE transactions, provisional and final responses, ACK, CANCEL, BYE, both legs of a back-to-back call | reference | `call_legs`, `call_outcome` | placeholder | `skills/02-call-flow/SKILL.md` |
+| 2 | Call Setup & Teardown | `call` | INVITE transactions, provisional and final responses, ACK, CANCEL, BYE, both legs of a back-to-back call | reference | `call_legs`, `call_outcome` | implemented | `skills/02-call-flow/SKILL.md` |
 | 3 | SDP Offer/Answer | `media_negotiation` | Offer and answer location, codec intersection, rejected streams, late offer | reference | `negotiations`, `common_codecs` | placeholder | `skills/03-sdp/SKILL.md` |
 | 4 | Instant Messaging | `messaging` | MESSAGE requests and responses, delivery outcome, body handling | reference + messaging | `messages` | placeholder | `skills/04-messaging/SKILL.md` |
 | 5 | NAT & Media Path | `nat` | Private SDP addresses, `Via` `received`/`rport`, one-way-audio indicators | reference + nat (+ rtp-streams) | `media_endpoints`, `nat_indicators` | placeholder | `skills/05-nat-media-path/SKILL.md` |
