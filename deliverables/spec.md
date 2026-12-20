@@ -138,9 +138,31 @@ Teardown**, **#4 Instant Messaging**, and **#8 SIP–ISUP Cause Mapping**.
   would give 21), `call-busy-user1-user2` (486 with `Reason: Q.850;cause=17` →
   17); injection `call-unavailable-injected-user-agent`; these
   cases get the focus tag `interworking` and are re-extracted with `sip.Reason`.
+  Hand-built from `call-unavailable-104` (focus `interworking` only):
+  `call-interworking-unlisted-status` (580 without `Reason` → cause 31, `pass`)
+  and `call-interworking-no-final-response` (table ends after the 100 →
+  `insufficient_evidence`).
 - **Risks:** (1) Mapping the 401 challenge as a failure. (2) Treating the 603 of
   the no-answer case as a user decision; the cause comes from the `Reason`
   header (16), and the finding notes the timeout. (3) Mapping 487 instead of
   reporting no mapping. (4) Using the RFC 3398 table when a `Reason` header is
   present, which gives 1 and 21 instead of the 3 and 16 that Asterisk sent.
-- **Review responses:** —
+- **Review responses:** The skill reviewer ran on v1.0.0
+  (`governance/08-review.md`): 10 PASS, 3 FAIL. All three are fixed in v1.1.0.
+  - R6: in step 7 the `487` row now comes before the `Reason` row, so a `487`
+    is never mapped even when it carries a `Reason` header (RFC 3398 gives 487
+    no mapping because the call was cancelled); its Reason cause is still
+    recorded. `test_case.pbx.address` is now an input: a CANCEL is "sent by the
+    PBX" only when its `ip.src` equals that address, and without the address
+    the 603 note is left out.
+  - R8: the rationale now has three parts (observations, expected behaviour,
+    `Suspected cause:`). The 603-after-PBX-CANCEL note and the reason why a
+    Reason cause differs from the RFC 3398 cause moved under `Suspected cause:`,
+    which reads `Suspected cause: none.` when nothing applies. A new quality
+    gate checks this.
+  - R13: references now name sections: `RFC 3326 §2` (Reason header field) and
+    `ITU-T Q.850 §2.2.5` (cause values), in step 12 and in the JSON example.
+  - Smaller points also taken: confidence is now first-match
+    (`insufficient_evidence` → 0.5 first); the summary may group causes or give
+    counts to stay within 160 characters. The step 4 table was checked against
+    the text of RFC 3398 §8.2.6.1 (this added 421 and 423 → 127).

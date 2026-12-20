@@ -1,0 +1,13 @@
+# Ground truth — schema: siplab/schema/truth.schema.json
+# NEVER paste this file into the chat. It is used only to score the consolidated report.
+test_id: call-interworking-unlisted-status
+verdict: pass
+failure_stage: none
+basis: 'Hand-built from call-unavailable-104: the final response (frame 6) was changed from 404 to 580 Precondition
+  Failure and its Reason header removed. 580 is not in the RFC 3398 §8.2.6.1 table, so #8 maps it to cause 31
+  (normal, unspecified), carried in ISUP REL; the 401 challenge (frame 2) is not mapped. Every failure in scope
+  is mapped, so #8 returns pass.'
+decisive_frames:
+- 6
+expected_skills:
+- 08-isup-cause-mapping

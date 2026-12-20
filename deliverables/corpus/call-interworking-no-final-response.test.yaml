@@ -1,0 +1,41 @@
+# Test case (AI input) — schema: siplab/schema/test-case.schema.json
+test_id: call-interworking-no-final-response
+title: User1 calls 104; hand-built table that ends before the final response
+objective: Determine the ISUP release cause for a call attempt from user1 to extension 104.
+focus:
+- interworking
+endpoints:
+- user: user1
+  device: Linphone iOS 6.2.4 (iPhone)
+  address: 192.168.178.178
+  role: caller
+- user: user4
+  device: none registered
+  address: not in capture
+  role: callee
+pbx:
+  software: Asterisk 22.5.2 (PJSIP) on Ubuntu, VirtualBox VM
+  address: 192.168.178.191
+  notes: 'Internal dial plan: a call to a user dials PJSIP/<user> with a 20-second timeout, then Hangup().
+    A call to a configured but unregistered user is answered with 404 Not Found. A call to a user whose device is already busy (any device state other than NOT_INUSE, UNAVAILABLE or UNKNOWN, e.g. INUSE or ONHOLD), or whose Dial() returns BUSY, is answered by the PBX with Hangup(17), which sends 486 Busy Here with Reason: Q.850;cause=17 to the caller; calls by name (admin, user1-user5) go to the same numbered extensions. An unanswered call is
+    ended after 20 seconds: the PBX sends CANCEL to the callee and 603 Decline to the caller. REGISTER,
+    INVITE and MESSAGE are authenticated with digest (MD5). direct_media=no, so media is anchored at the
+    PBX. qualify_frequency=0 (no OPTIONS keep-alives). max_contacts=1 per AOR. MESSAGE bodies of type
+    text/plain are routed through the messages context; other body types are answered with 415 Unsupported
+    Media Type.'
+preconditions:
+- Extension 104 routes to user4 in the internal context
+- user4 has no registered device
+steps:
+- Start the capture
+- Call 104 from user1
+- Stop the capture after the call attempt ends
+expected_observations:
+- The INVITE from user1 is rejected by the PBX with a final error response
+observed_by_tester:
+- 'Not observed: the capture was stopped before the call attempt ended'
+capture:
+  file: call-interworking-no-final-response.pcapng
+  transport: udp
+  recipe: reference+interworking
+  synthetic: true

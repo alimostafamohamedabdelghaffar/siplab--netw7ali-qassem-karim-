@@ -1,0 +1,11 @@
+# Ground truth — schema: siplab/schema/truth.schema.json
+# NEVER paste this file into the chat. It is used only to score the consolidated report.
+test_id: call-interworking-no-final-response
+verdict: insufficient_evidence
+failure_stage: unknown
+basis: 'Hand-built from call-unavailable-104 with every row after the 100 Trying (frame 5) removed. The credentialed
+  INVITE (frame 4) has no final response, so its release cause cannot be mapped and #8 returns
+  insufficient_evidence (it never returns fail).'
+decisive_frames: []
+expected_skills:
+- 08-isup-cause-mapping

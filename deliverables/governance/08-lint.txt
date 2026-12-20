@@ -1,0 +1,12 @@
+﻿SIPLab skill linter — siplab/skills/08-isup-cause-mapping/SKILL.md
+OK     L1  frontmatter complete
+OK     L2  all sections present, in order
+OK     L3  implemented skill has no placeholder, TODO, or authoring notes
+OK     L4  scope lists present; 6 redirect(s) valid
+OK     L5  JSON example names all 10 shared keys
+OK     L6  verdict table has pass and insufficient_evidence rows
+OK     L7  stricter-mode elements present
+OK     L8  no vendor-specific features found
+OK     L9  catalogue row matches
+RESULT PASS — 0 error(s)
+
