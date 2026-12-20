@@ -1,0 +1,56 @@
+{
+  "test_id": "call-setup-admin-user1",
+  "overall_verdict": "pass",
+  "overall_failure_stage": "none",
+  "coverage": "complete",
+  "gaps": [],
+  "summary": "The PBX-to-user1 leg of the call from admin was answered, acknowledged, and ended normally by user1; the one planned skill returned pass.",
+  "plan": ["02-call-flow"],
+  "findings": [
+    {
+      "skill": "02-call-flow",
+      "test_id": "call-setup-admin-user1",
+      "summary": "The PBX-to-user1 leg of the call from admin was answered, confirmed with ACK, and ended by a BYE from user1 that was answered with 200.",
+      "verdict": "pass",
+      "failure_stage": "none",
+      "confidence": 0.9,
+      "evidence": [
+        {"frame": 4, "field": "sip.Status-Code", "value": "200"},
+        {"frame": 5, "field": "sip.Method", "value": "ACK"},
+        {"frame": 6, "field": "sip.Method", "value": "BYE"},
+        {"frame": 7, "field": "sip.Status-Code", "value": "200"}
+      ],
+      "rfc_ref": ["RFC 3261 §13", "RFC 3261 §13.2.2.4", "RFC 3261 §15.1"],
+      "next_check": null,
+      "rationale": "Callee leg (PBX 172.20.10.4 to user1 172.20.10.1): the INVITE in frame 1 (CSeq 26418) received 100 in frame 2, 180 in frame 3, and 200 in frame 4; the PBX sent the ACK with the same CSeq number in frame 5. user1 sent a BYE in frame 6 (CSeq 111), answered with 200 by the PBX in frame 7. Expected behavior: a 2xx to an INVITE is confirmed with ACK (RFC 3261 §13), and a BYE answered with 2xx ends the dialog (RFC 3261 §15); the observed sequence matches. No caller leg (admin to PBX) is in the table, consistent with the stated capture point, so this finding covers the callee leg only. No Call-IDs were ignored and no re-INVITEs were present.",
+      "call_legs": [
+        {
+          "call_id": "e0facd9f-01ea-4dea-a711-648a67120e49",
+          "role": "callee_leg",
+          "caller": "admin",
+          "callee": "user1",
+          "invite_frame": 1,
+          "challenge_frames": [],
+          "final_frame": 4,
+          "final_status": "200",
+          "ack_frame": 5,
+          "cancel_frame": null,
+          "bye_frame": 6,
+          "bye_final_frame": 7,
+          "bye_final_status": "200",
+          "outcome": "answered_and_ended"
+        }
+      ],
+      "call_outcome": "answered_and_ended"
+    }
+  ],
+  "conflicts": [],
+  "facts": [
+    {"frame": 4, "field": "sip.Status-Code", "value": "200"},
+    {"frame": 5, "field": "sip.Method", "value": "ACK"},
+    {"frame": 6, "field": "sip.Method", "value": "BYE"},
+    {"frame": 7, "field": "sip.Status-Code", "value": "200"}
+  ],
+  "interpretation": "AI interpretation: According to skill 02-call-flow, the call was set up and torn down normally on the PBX-to-user1 leg: user1 answered, the PBX acknowledged the answer, and user1 ended the call with a BYE that the PBX accepted. The admin-to-PBX leg is not in the table, so the verdict does not cover it.",
+  "next_check": null
+}
