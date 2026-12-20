@@ -1,0 +1,141 @@
+{
+  "test_id": "call-noanswer-user1-user2",
+  "overall_verdict": "fail",
+  "overall_failure_stage": "call_setup",
+  "coverage": "complete",
+  "gaps": [],
+  "summary": "The call from user1 to user2 rang but was not answered and ended at the PBX dial timeout with 603.",
+  "plan": [
+    "02-call-flow",
+    "08-isup-cause-mapping"
+  ],
+  "findings": [
+    {
+      "skill": "02-call-flow",
+      "test_id": "call-noanswer-user1-user2",
+      "summary": "The call rang but was not answered; the PBX ended both legs after about 20 seconds.",
+      "verdict": "fail",
+      "failure_stage": "call_setup",
+      "confidence": 0.8,
+      "evidence": [
+        {"frame": 4, "field": "sip.auth.username", "value": "\"user1\""},
+        {"frame": 11, "field": "sip.Status-Code", "value": "603"},
+        {"frame": 12, "field": "sip.Method", "value": "ACK"},
+        {"frame": 6, "field": "sip.Method", "value": "INVITE"},
+        {"frame": 8, "field": "sip.Status-Code", "value": "180"},
+        {"frame": 10, "field": "sip.Method", "value": "CANCEL"},
+        {"frame": 10, "field": "frame.time_relative", "value": "20.091887500"}
+      ],
+      "rfc_ref": [
+        "RFC 3261 §13",
+        "RFC 3261 §22.2",
+        "RFC 3261 §9.1",
+        "RFC 3261 §21.4.25",
+        "RFC 3261 §21.6.2"
+      ],
+      "next_check": "Confirm with the tester that user2 rang until the PBX ended the call at its dial timeout.",
+      "rationale": "Caller leg (Call-ID og6Af7kF~I): frame 1 was an INVITE without credentials, answered by 401 in frame 2, and frame 3 ACKed that challenge. The credentialed INVITE in frame 4 carried \"user1\" and received 603 in frame 11, which caller frame 12 ACKed. Callee leg (Call-ID cfb3da6e-a9e7-4095-aa13-9755536890a4): frame 6 INVITE reached user2, frame 8 returned 180 Ringing, and frame 10 CANCEL was sent by the PBX about 20.002 seconds after the INVITE. The callee returned 200 to the CANCEL in frame 13 and 487 to the INVITE in frame 14, with frame 15 ACKing the INVITE transaction. RFC 3261 §13 requires successful INVITE setup to be confirmed by ACK, while §9.1 defines CANCEL for pending INVITEs. Neither leg completed setup. Suspected cause: user2 did not answer before the PBX 20-second dial timeout expired.",
+      "call_legs": [
+        {
+          "call_id": "og6Af7kF~I",
+          "role": "caller_leg",
+          "caller": "user1",
+          "callee": "user2",
+          "invite_frame": 4,
+          "challenge_frames": [2],
+          "final_frame": 11,
+          "final_status": "603",
+          "ack_frame": 12,
+          "cancel_frame": null,
+          "bye_frame": null,
+          "bye_final_frame": null,
+          "bye_final_status": null,
+          "outcome": "timed_out"
+        },
+        {
+          "call_id": "cfb3da6e-a9e7-4095-aa13-9755536890a4",
+          "role": "callee_leg",
+          "caller": "user1",
+          "callee": "user2",
+          "invite_frame": 6,
+          "challenge_frames": [],
+          "final_frame": 14,
+          "final_status": "487",
+          "ack_frame": 15,
+          "cancel_frame": 10,
+          "bye_frame": null,
+          "bye_final_frame": null,
+          "bye_final_status": null,
+          "outcome": "timed_out"
+        }
+      ],
+      "call_outcome": "no_answer"
+    },
+    {
+      "skill": "08-isup-cause-mapping",
+      "test_id": "call-noanswer-user1-user2",
+      "summary": "603 maps to Q.850 cause 16 (from the Reason header), while the 487 on the cancelled callee leg has no mapping.",
+      "verdict": "pass",
+      "failure_stage": "none",
+      "confidence": 0.9,
+      "evidence": [
+        {"frame": 11, "field": "sip.Status-Code", "value": "603"},
+        {"frame": 11, "field": "sip.Reason", "value": "Q.850;cause=16"},
+        {"frame": 14, "field": "sip.Status-Code", "value": "487"},
+        {"frame": 10, "field": "sip.Method", "value": "CANCEL"},
+        {"frame": 10, "field": "sip.Reason", "value": "Q.850;cause=0"}
+      ],
+      "rfc_ref": [
+        "RFC 3398 §8.2.6.1",
+        "ITU-T Q.850",
+        "RFC 3326"
+      ],
+      "next_check": null,
+      "rationale": "Leg user1 → user2 (172.20.10.1 → 172.20.10.4): frame 4 was a credentialed INVITE whose final response was 603 in frame 11, with Reason Q.850;cause=16; the applied cause is 16 (Normal call clearing), carried in ISUP REL. Leg user1 → user2 (172.20.10.4 → 172.20.10.9): frame 6 was an INVITE whose final response was 487 in frame 14, with no usable Reason cause; 487 has no mapping, so no cause is applied and no REL is derived from it. Frame 10 was the PBX CANCEL for that leg, with Reason Q.850;cause=0; cause 0 is unusable and is recorded only as cancellation context. The 401 in frame 2 answered the unauthenticated INVITE in frame 1 and is a normal challenge, not a failure in scope. The Reason header is preferred over the RFC 3398 status-code table (RFC 3326); RFC 3398 would give 21 (Call rejected) for 603, whereas the PBX sent cause 16.",
+      "cause_mappings": [
+        {
+          "call_id": "og6Af7kF~I",
+          "invite_frame": 4,
+          "final_frame": 11,
+          "final_status": "603",
+          "reason": "Q.850;cause=16",
+          "reason_cause": 16,
+          "rfc3398_cause": 21,
+          "cause": 16,
+          "cause_name": "Normal call clearing",
+          "source": "reason_header",
+          "isup_message": "REL",
+          "cancel_frame": null,
+          "cancel_reason_cause": null
+        },
+        {
+          "call_id": "cfb3da6e-a9e7-4095-aa13-9755536890a4",
+          "invite_frame": 6,
+          "final_frame": 14,
+          "final_status": "487",
+          "reason": null,
+          "reason_cause": null,
+          "rfc3398_cause": null,
+          "cause": null,
+          "cause_name": null,
+          "source": "no_mapping",
+          "isup_message": null,
+          "cancel_frame": 10,
+          "cancel_reason_cause": 0
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "facts": [
+    {"frame": 4, "field": "sip.auth.username", "value": "\"user1\""},
+    {"frame": 11, "field": "sip.Status-Code", "value": "603"},
+    {"frame": 12, "field": "sip.Method", "value": "ACK"},
+    {"frame": 6, "field": "sip.Method", "value": "INVITE"},
+    {"frame": 8, "field": "sip.Status-Code", "value": "180"},
+    {"frame": 10, "field": "sip.Method", "value": "CANCEL"},
+    {"frame": 10, "field": "frame.time_relative", "value": "20.091887500"}
+  ],
+  "interpretation": "AI interpretation: Skill #2 found that the call reached user2 and rang, but was never answered; the PBX cancelled the callee leg after about 20 seconds and sent 603 to user1. Suspected cause: user2 did not answer before the PBX dial timeout expired. Skill #8 found that the PBX's Reason header gives Q.850 cause 16 for the 603, while the RFC 3398 table would give 21. The fail verdict describes the call setup outcome, not whether the test met the tester's expectation.",
+  "next_check": "Confirm with the tester that user2 rang until the PBX ended the call at its dial timeout."
+}
