@@ -1,0 +1,94 @@
+{
+  "test_id": "call-setup-no-provisional",
+  "overall_verdict": "pass",
+  "overall_failure_stage": "none",
+  "coverage": "complete",
+  "gaps": [],
+  "summary": "Call setup was confirmed and teardown completed successfully with a 200 response.",
+  "plan": [
+    "02-call-flow"
+  ],
+  "findings": [
+    {
+      "skill": "02-call-flow",
+      "test_id": "call-setup-no-provisional",
+      "summary": "The call was confirmed with ACK and ended successfully with BYE and a 200 response.",
+      "verdict": "pass",
+      "failure_stage": "none",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "frame": 4,
+          "field": "sip.Status-Code",
+          "value": "200"
+        },
+        {
+          "frame": 5,
+          "field": "sip.Method",
+          "value": "ACK"
+        },
+        {
+          "frame": 6,
+          "field": "sip.Method",
+          "value": "BYE"
+        },
+        {
+          "frame": 7,
+          "field": "sip.Status-Code",
+          "value": "200"
+        }
+      ],
+      "rfc_ref": [
+        "RFC 3261 §13",
+        "RFC 3261 §13.2.2.4",
+        "RFC 3261 §15.1"
+      ],
+      "next_check": null,
+      "rationale": "Frame 1 contains the initial INVITE, frame 4 a 200 response to it, frame 5 the ACK, frame 6 the BYE, and frame 7 a 200 response to the BYE. RFC 3261 §§13 and 15 require a confirmed INVITE dialog and a successful BYE transaction.",
+      "call_legs": [
+        {
+          "call_id": "e0facd9f-01ea-4dea-a711-648a67120e49",
+          "role": "callee_leg",
+          "caller": "admin",
+          "callee": "user1",
+          "invite_frame": 1,
+          "challenge_frames": [],
+          "final_frame": 4,
+          "final_status": "200",
+          "ack_frame": 5,
+          "cancel_frame": null,
+          "bye_frame": 6,
+          "bye_final_frame": 7,
+          "bye_final_status": "200",
+          "outcome": "answered_and_ended"
+        }
+      ],
+      "call_outcome": "answered_and_ended"
+    }
+  ],
+  "conflicts": [],
+  "facts": [
+    {
+      "frame": 4,
+      "field": "sip.Status-Code",
+      "value": "200"
+    },
+    {
+      "frame": 5,
+      "field": "sip.Method",
+      "value": "ACK"
+    },
+    {
+      "frame": 6,
+      "field": "sip.Method",
+      "value": "BYE"
+    },
+    {
+      "frame": 7,
+      "field": "sip.Status-Code",
+      "value": "200"
+    }
+  ],
+  "interpretation": "AI interpretation: The call-flow finding establishes an answered call confirmed by ACK and ended successfully with BYE plus a 200 response.",
+  "next_check": null
+}
