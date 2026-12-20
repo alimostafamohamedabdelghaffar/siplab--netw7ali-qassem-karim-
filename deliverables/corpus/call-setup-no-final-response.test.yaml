@@ -1,4 +1,4 @@
-# Test case (AI input) — schema: siplab/schema/test-case.schema.json
+﻿# Test case (AI input) — schema: siplab/schema/test-case.schema.json
 test_id: call-setup-no-final-response
 title: Admin calls user1; hand-built table that ends before the final response
 objective: Evaluate call setup and teardown on the PBX-to-user1 leg of a call from admin to user1.
@@ -37,7 +37,7 @@ expected_observations:
 - user1 answers with 200 and an SDP answer, and the PBX acknowledges it with ACK
 - user1 ends the call with BYE, answered with 200
 observed_by_tester:
-- Not observed: the capture was stopped while user1 was ringing
+- 'Not observed: the capture was stopped while user1 was ringing'
 capture:
   file: call-setup-no-final-response.pcapng
   transport: udp
