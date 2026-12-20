@@ -1,0 +1,16 @@
+﻿== Claude Code
+SIPLab evidence validator — report 'call-setup-200-no-ack' against call-setup-200-no-ack.evidence.tsv (7 rows)
+OK     schema: valid against report.schema.json
+OK     rule: plan, findings, gaps, coverage, verdict 'fail', stage, and facts follow boot Block 3
+OK     citations: every evidence item exists in its source
+OK     truth: verdict fail vs fail (correct); stage call_setup vs call_setup (correct)
+OK     truth: plan selects the expected skills
+RESULT PASS — 0 error(s), 0 warning(s)
+== Copilot
+SIPLab evidence validator — report 'call-setup-200-no-ack' against call-setup-200-no-ack.evidence.tsv (7 rows)
+OK     schema: valid against report.schema.json
+OK     rule: plan, findings, gaps, coverage, verdict 'fail', stage, and facts follow boot Block 3
+OK     citations: every evidence item exists in its source
+OK     truth: verdict fail vs fail (correct); stage call_setup vs call_setup (correct)
+OK     truth: plan selects the expected skills
+RESULT PASS — 0 error(s), 0 warning(s)

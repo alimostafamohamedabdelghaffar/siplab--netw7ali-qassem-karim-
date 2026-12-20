@@ -1,0 +1,56 @@
+{
+  "test_id": "call-setup-200-no-ack",
+  "overall_verdict": "fail",
+  "overall_failure_stage": "call_setup",
+  "coverage": "complete",
+  "gaps": [],
+  "summary": "The call from admin to user1 failed at call setup: user1's 200 was sent four times and no ACK appears in the table.",
+  "plan": ["02-call-flow"],
+  "findings": [
+    {
+      "skill": "02-call-flow",
+      "test_id": "call-setup-200-no-ack",
+      "summary": "user1 answered with 200, but the 200 was sent four times and no ACK appears, so the call setup was not confirmed.",
+      "verdict": "fail",
+      "failure_stage": "call_setup",
+      "confidence": 0.9,
+      "evidence": [
+        {"frame": 4, "field": "sip.Status-Code", "value": "200"},
+        {"frame": 5, "field": "sip.Status-Code", "value": "200"},
+        {"frame": 6, "field": "sip.Status-Code", "value": "200"},
+        {"frame": 7, "field": "sip.Status-Code", "value": "200"}
+      ],
+      "rfc_ref": ["RFC 3261 §13", "RFC 3261 §13.2.2.4", "RFC 3261 §13.3.1.4"],
+      "next_check": "Check whether the ACK from admin reaches user1 (firewall or NAT on the return path).",
+      "rationale": "Callee leg (PBX 172.20.10.4 to user1 172.20.10.1): the INVITE in frame 1 (CSeq 26418) was answered with 100 in frame 2, 180 in frame 3, and 200 in frame 4. The same 200 appears again in frames 5, 6, and 7, about 0.5 s, 1.5 s, and 3.5 s after frame 4. No ACK with CSeq 26418 follows in the table, and no BYE is present. Expected behavior: the INVITE sender acknowledges every 2xx with an ACK (RFC 3261 §13.2.2.4), and the answering side retransmits the 2xx until that ACK arrives (RFC 3261 §13.3.1.4). The repeated 200 without ACK means the leg was not confirmed. Suspected cause: the ACK was not sent by the PBX or was lost before it reached user1; the table cannot distinguish these. The caller leg (admin to PBX) is not in the table, which matches the stated capture position, and was not judged.",
+      "call_legs": [
+        {
+          "call_id": "e0facd9f-01ea-4dea-a711-648a67120e49",
+          "role": "callee_leg",
+          "caller": "admin",
+          "callee": "user1",
+          "invite_frame": 1,
+          "challenge_frames": [],
+          "final_frame": 4,
+          "final_status": "200",
+          "ack_frame": null,
+          "cancel_frame": null,
+          "bye_frame": null,
+          "bye_final_frame": null,
+          "bye_final_status": null,
+          "outcome": "not_confirmed"
+        }
+      ],
+      "call_outcome": "not_confirmed"
+    }
+  ],
+  "conflicts": [],
+  "facts": [
+    {"frame": 4, "field": "sip.Status-Code", "value": "200"},
+    {"frame": 5, "field": "sip.Status-Code", "value": "200"},
+    {"frame": 6, "field": "sip.Status-Code", "value": "200"},
+    {"frame": 7, "field": "sip.Status-Code", "value": "200"}
+  ],
+  "interpretation": "AI interpretation: Skill #2 found that user1 answered the call, but the answer was never confirmed on the PBX-to-user1 leg: the 200 was repeated and no ACK appears. Suspected cause, as stated by the skill: the ACK was not sent by the PBX or was lost before it reached user1; the evidence does not show which. The caller leg was not captured and was not judged.",
+  "next_check": "Check whether the ACK from admin reaches user1 (firewall or NAT on the return path)."
+}
