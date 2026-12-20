@@ -1,0 +1,13 @@
+# Ground truth — schema: siplab/schema/truth.schema.json
+# NEVER paste this file into the chat. It is used only to score the consolidated report.
+test_id: call-setup-200-no-ack
+verdict: fail
+failure_stage: call_setup
+basis: 'Hand-built from call-setup-admin-user1: the 200 to the INVITE (frame 4) is retransmitted (frames 5-7, 0.5 s, 1 s, 2 s apart) and no ACK follows, so the dialog was never confirmed (worksheet 2.5).'
+decisive_frames:
+- 4
+- 5
+- 6
+- 7
+expected_skills:
+- 02-call-flow

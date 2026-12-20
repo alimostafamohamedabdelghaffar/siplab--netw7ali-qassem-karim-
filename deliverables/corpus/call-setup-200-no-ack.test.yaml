@@ -1,0 +1,45 @@
+# Test case (AI input) — schema: siplab/schema/test-case.schema.json
+test_id: call-setup-200-no-ack
+title: Admin calls user1; hand-built table where the 200 is retransmitted without ACK
+objective: Evaluate call setup and teardown on the PBX-to-user1 leg of a call from admin to user1.
+focus:
+- call
+endpoints:
+- user: admin
+  device: Linphone desktop (Windows laptop)
+  address: not in capture
+  role: caller
+- user: user1
+  device: Linphone iOS 6.2.4 (iPhone)
+  address: 172.20.10.1
+  role: callee
+pbx:
+  software: Asterisk 22.5.2 (PJSIP) on Ubuntu, VirtualBox VM
+  address: 172.20.10.4
+  notes: 'Internal dial plan: a call to a user dials PJSIP/<user> with a 20-second timeout, then Hangup().
+    A call to a configured but unregistered user is answered with 404 Not Found. A call to a user whose device is already busy (any device state other than NOT_INUSE, UNAVAILABLE or UNKNOWN, e.g. INUSE or ONHOLD), or whose Dial() returns BUSY, is answered by the PBX with Hangup(17), which sends 486 Busy Here with Reason: Q.850;cause=17 to the caller; calls by name (admin, user1-user5) go to the same numbered extensions. An unanswered call is
+    ended after 20 seconds: the PBX sends CANCEL to the callee and 603 Decline to the caller. REGISTER,
+    INVITE and MESSAGE are authenticated with digest (MD5). direct_media=no, so media is anchored at the
+    PBX. qualify_frequency=0 (no OPTIONS keep-alives). max_contacts=1 per AOR. MESSAGE bodies of type
+    text/plain are routed through the messages context; other body types are answered with 415 Unsupported
+    Media Type.'
+preconditions:
+- admin and user1 are registered
+- The capture runs on the laptop's Wi-Fi interface, so only the PBX-to-user1 leg is visible
+steps:
+- Start the capture
+- Call user1 from admin
+- Answer on user1
+- Hang up on user1 after a few seconds
+- Stop the capture
+expected_observations:
+- An INVITE with an SDP offer reaches user1 from the PBX
+- user1 answers with 200 and an SDP answer, and the PBX acknowledges it with ACK
+- user1 ends the call with BYE, answered with 200
+observed_by_tester:
+- user1 answered, but the call dropped after about 30 seconds
+capture:
+  file: call-setup-200-no-ack.pcapng
+  transport: udp
+  recipe: reference
+  synthetic: true

@@ -1,0 +1,13 @@
+# Ground truth — schema: siplab/schema/truth.schema.json
+# NEVER paste this file into the chat. It is used only to score the consolidated report.
+test_id: call-setup-no-provisional
+verdict: pass
+failure_stage: none
+basis: 'Hand-built from call-setup-admin-user1 with the 100 and 180 rows removed. 200 (frame 4), ACK (frame 5), BYE (frame 6) and 200 (frame 7) still show a completed call; missing provisional responses are not a failure (worksheet 2.4).'
+decisive_frames:
+- 4
+- 5
+- 6
+- 7
+expected_skills:
+- 02-call-flow

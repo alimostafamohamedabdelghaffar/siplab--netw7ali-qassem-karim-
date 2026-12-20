@@ -1,0 +1,9 @@
+# Ground truth — schema: siplab/schema/truth.schema.json
+# NEVER paste this file into the chat. It is used only to score the consolidated report.
+test_id: call-setup-no-final-response
+verdict: insufficient_evidence
+failure_stage: unknown
+basis: 'Hand-built from call-setup-admin-user1 with every row after the 180 (frame 3) removed. With no final response the outcome of the INVITE cannot be decided.'
+decisive_frames: []
+expected_skills:
+- 02-call-flow
