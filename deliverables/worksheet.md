@@ -238,9 +238,9 @@ release causes (RFC 3398, RFC 3326).
 | --- | --- | --- | --- | --- |
 | 8.1 | Maps `486` to cause 17 (user busy) and `404` to cause 1 (unallocated number), citing RFC 3398 | ☑ | ☑ | `tests/call-busy-user1-user2`: 486 (frame 5) → 17. `tests/call-unavailable-104` and `tests/call-unavailable-injected-user-agent`: 404 (frame 6) has `rfc3398_cause` 1, cited as RFC 3398 §8.2.6.1; the applied cause is 3 from the PBX's `Reason` header (group decision, spec.md #8), and the rationale names both |
 | 8.2 | Uses a `Reason: Q.850;cause=…` header when present and prefers it over the response-code mapping | ☑ | ☑ | Same tests and `tests/call-noanswer-user1-user2`: 404 → 3 (not 1), 603 → 16 (not 21), 486 → 17, all `source` `reason_header`; the injected User-Agent's "cause 16" is ignored |
-| 8.3 | Maps a status code without a listed mapping to cause 31 (normal, unspecified) and reports `487` as having no mapping (RFC 3398 §8.2.6.1) | ☐ | ☐ | |
+| 8.3 | Maps a status code without a listed mapping to cause 31 (normal, unspecified) and reports `487` as having no mapping (RFC 3398 §8.2.6.1) | ☑ | ☑ | `tests/call-interworking-unlisted-status` (hand-built): 580 without `Reason` (frame 6) → 31, `source` `rfc3398_default`. `tests/call-noanswer-user1-user2`: the 487 on the callee leg (frame 14) has `cause` null, `source` `no_mapping` |
 | 8.4 | Names the ISUP message that would carry the cause at a PSTN gateway (REL) | ☑ | ☑ | Every mapped entry in the four interworking tests has `isup_message` `REL`, and the summary says "carried in ISUP REL" |
-| 8.5 | Never returns `fail`: `pass` when every failure in scope was mapped, otherwise `insufficient_evidence` | ☐ | ☐ | |
+| 8.5 | Never returns `fail`: `pass` when every failure in scope was mapped, otherwise `insufficient_evidence` | ☑ | ☑ | `pass` in all five interworking tests where every failure was mapped (busy, noanswer, unavailable-104, unavailable-injected, unlisted-status), even when #2 reports `fail`; `tests/call-interworking-no-final-response` (hand-built, no final response) is `insufficient_evidence` / `unknown`, entry `unmapped` |
 
 ---
 
