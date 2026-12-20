@@ -35,7 +35,7 @@ and which file the operator pastes when it is dispatched.
 | 5 | NAT & Media Path | `nat` | Private SDP addresses, `Via` `received`/`rport`, one-way-audio indicators | reference + nat (+ rtp-streams) | `media_endpoints`, `nat_indicators` | placeholder | `skills/05-nat-media-path/SKILL.md` |
 | 6 | Transactions, Dialogs & Timers | `transactions` | Call-ID/tag/CSeq grouping, retransmissions, timeouts, transaction vs. dialog failure | reference | `transactions`, `timing` | placeholder | `skills/06-transactions-timers/SKILL.md` |
 | 7 | SIP Security Posture | `security` | Cleartext transport, digest algorithm, scanner patterns, exposure of identities | reference | `risks` | placeholder | `skills/07-security-posture/SKILL.md` |
-| 8 | SIP–ISUP Cause Mapping | `interworking` | Map final responses and `Reason` headers to ISUP/Q.850 release causes | reference + interworking | `cause_mappings` | placeholder | `skills/08-isup-cause-mapping/SKILL.md` |
+| 8 | SIP–ISUP Cause Mapping | `interworking` | Map final responses and `Reason` headers to ISUP/Q.850 release causes | reference + interworking | `cause_mappings` | implemented | `skills/08-isup-cause-mapping/SKILL.md` |
 | 9 | IMS Comparison | `ims` | Compare observed registration and session setup with IMS | reference + ims | `ims_differences` | placeholder | `skills/09-ims-comparison/SKILL.md` |
 | 10 | RTP/RTCP Media Quality | `media_quality` | RTP stream presence per direction, loss, jitter, payload type vs. SDP | reference + rtp-streams | `streams` | placeholder | `skills/10-media-quality/SKILL.md` |
 
