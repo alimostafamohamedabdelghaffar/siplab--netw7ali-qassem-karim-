@@ -10,20 +10,9 @@
 
 ## Signaling walkthroughs
 
-### Registration
+Frame numbers refer to the capture named in each subsection. Digest values (nonce, response, cnonce) are never shown.
 
-{Frame-by-frame walkthrough with RFC references.}
-
-### Call setup and teardown
-
-{Including the SDP offer/answer and the ACK.}
-
-### Messaging
-
-### Failed or rejected call
-
-
-## Registration (C11)
+### Registration (C11)
 
 Capture: `registration.raw.pcapng` (kept out of git). Frame numbers refer to this file.
 Evidence table: `deliverables/pbx/registration-evidence/registration.evidence.tsv`.
@@ -39,7 +28,7 @@ Evidence table: `deliverables/pbx/registration-evidence/registration.evidence.ts
 
 Digest values (nonce, response, cnonce) are deliberately omitted.
 
-## Call setup and teardown (C12)
+### Call setup and teardown (C12)
 
 Capture: `call-setup.raw.pcapng` (kept out of git). Frame numbers refer to this file, which was saved with the display filter applied, so it contains only frames 1 to 7.
 Evidence table: `deliverables/pbx/registration-evidence/call-setup.evidence.tsv`.
@@ -57,7 +46,7 @@ Evidence table: `deliverables/pbx/registration-evidence/call-setup.evidence.tsv`
 The capture contains only the PBX-to-user1 leg. The SDP answer in frame 4 comes from user1, the callee.
 
 
-## Failed call (C13)
+### Failed call (C13)
 
 Evidence: `pbx/registration-evidence/call-fail.evidence.tsv`, frames 1–7 (capture `pbx/raw/call-fail.raw.pcapng`, not committed).
 
@@ -73,7 +62,7 @@ Evidence: `pbx/registration-evidence/call-fail.evidence.tsv`, frames 1–7 (capt
 
 The call failed with 404 Not Found because user4 had no registered device: `pjsip show endpoint user4` showed it as Unavailable with no contact. The dialplan routes 104 to user4 in the `internal` context (`Dial(PJSIP/user4,20)`), and with this dial plan Asterisk answers a call to a configured but unregistered user with 404, so this is a routing failure.
 
-## Messaging (C10)
+### Messaging (C10)
 
 Evidence table: `deliverables/corpus/messaging-admin-user1.evidence.tsv` (sanitized capture `deliverables/corpus/messaging-admin-user1.pcapng`). The capture runs on the laptop's Wi-Fi interface, so the PBX-to-user1 and user1-to-PBX legs are visible; the PBX-to-admin leg is not.
 
