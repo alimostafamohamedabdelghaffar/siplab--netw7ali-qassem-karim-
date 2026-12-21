@@ -1,0 +1,47 @@
+{
+  "test_id": "wrong-password-user5",
+  "overall_verdict": "fail",
+  "overall_failure_stage": "authentication",
+  "coverage": "complete",
+  "gaps": [],
+  "summary": "Registration of user5 failed at authentication: the credentialed REGISTER (frame 3) was rejected with 401 (frame 4); coverage is complete.",
+  "plan": ["01-registration"],
+  "findings": [
+    {
+      "skill": "01-registration",
+      "test_id": "wrong-password-user5",
+      "summary": "user5's credentialed REGISTER (frame 3) was rejected with 401 (frame 4); registration failed at authentication.",
+      "verdict": "fail",
+      "failure_stage": "authentication",
+      "confidence": 0.9,
+      "evidence": [
+        {"frame": 3, "field": "sip.auth.username", "value": "\"user5\""},
+        {"frame": 4, "field": "sip.Status-Code", "value": "401"}
+      ],
+      "rfc_ref": ["RFC 3261 §10.2", "RFC 3261 §10.3", "RFC 3261 §22.2", "RFC 3261 §21.4.2"],
+      "next_check": "Compare the password of endpoint user5 in the PBX configuration with the client's account settings.",
+      "rationale": "user5 (Call-ID MxXTbnrHKc): frame 1 REGISTER without credentials (CSeq 20, Expires 3600) was answered by 401 in frame 2 (algorithm MD5). That is the normal digest challenge. Frame 3 is a credentialed REGISTER (CSeq 21, new branch, auth username \"user5\"), and frame 4 answered it with a final 401. No later REGISTER appears in the table. Expected behavior (RFC 3261 §10.2, §22.2): a REGISTER retried with valid credentials after the challenge gets 200 OK. A second 401 to the credentialed request means the registrar did not accept the credentials, so the outcome is auth_failed. Suspected cause: the password entered in the client does not match the one configured for user5 on the PBX, which matches the test's step of signing in with a wrong password.",
+      "registrations": [
+        {
+          "user": "user5",
+          "call_id": "MxXTbnrHKc",
+          "request_frames": [1, 3],
+          "challenge_frames": [2],
+          "final_frame": 4,
+          "final_status": "401",
+          "credentials_sent": true,
+          "digest_algorithm": "MD5",
+          "granted_expires": null,
+          "outcome": "auth_failed"
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "facts": [
+    {"frame": 3, "field": "sip.auth.username", "value": "\"user5\""},
+    {"frame": 4, "field": "sip.Status-Code", "value": "401"}
+  ],
+  "interpretation": "AI interpretation: skill #1 reports that user5's client answered the initial digest challenge with credentials, and the PBX rejected them with a second 401. User5 did not end the capture registered. The suspected cause, per the skill, is a password mismatch between the client and the PBX. This fits the test's deliberate wrong-password step and the tester's observation that Linphone showed a failed sign-in. As boot Block 2 requires, the verdict describes the outcome of the procedure (fail / authentication), not whether the test met its expectation.",
+  "next_check": "Compare the password of endpoint user5 in the PBX configuration with the client's account settings."
+}

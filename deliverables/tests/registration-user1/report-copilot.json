@@ -1,0 +1,49 @@
+{
+  "test_id": "registration-user1",
+  "overall_verdict": "pass",
+  "overall_failure_stage": "none",
+  "coverage": "complete",
+  "gaps": [],
+  "summary": "User1 completed digest registration and de-registration: both credentialed REGISTER transactions were accepted with 200.",
+  "plan": ["01-registration"],
+  "findings": [
+    {
+      "skill": "01-registration",
+      "test_id": "registration-user1",
+      "summary": "user1 registered after a digest challenge, received 3599 seconds, then de-registered cleanly with 200.",
+      "verdict": "pass",
+      "failure_stage": "none",
+      "confidence": 0.9,
+      "evidence": [
+        {"frame": 25, "field": "sip.Expires", "value": "0"},
+        {"frame": 25, "field": "sip.auth.username", "value": "\"user1\""},
+        {"frame": 26, "field": "sip.Status-Code", "value": "200"}
+      ],
+      "rfc_ref": ["RFC 3261 §10.2", "RFC 3261 §10.3", "RFC 3261 §22.2", "RFC 3261 §21.4.2", "RFC 3261 §10.2.2"],
+      "next_check": null,
+      "rationale": "For user1, frame 1 was an unauthenticated REGISTER, frame 2 answered with 401 MD5, frame 3 was a credentialed retry, and frame 4 returned 200 with expires=3599, indicating successful registration. Frame 25 was a credentialed REGISTER with Expires 0 and frame 26 returned 200. REGISTER requires an unauthenticated challenge to be followed by credentials and accepts successful binding updates or removal with 200 (RFC 3261 §10.2 and §10.2.2). The earlier granted expiry of 3599 seconds was lower than the requested 3600, which is a registrar decision (RFC 3261 §10.3). The observed sequence shows user1 registered and then cleanly de-registered.",
+      "registrations": [
+        {
+          "user": "user1",
+          "call_id": "Wfe88NkqAr",
+          "request_frames": [1, 3, 25],
+          "challenge_frames": [2],
+          "final_frame": 26,
+          "final_status": "200",
+          "credentials_sent": true,
+          "digest_algorithm": "MD5",
+          "granted_expires": "3599",
+          "outcome": "deregistered"
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "facts": [
+    {"frame": 25, "field": "sip.Expires", "value": "0"},
+    {"frame": 25, "field": "sip.auth.username", "value": "\"user1\""},
+    {"frame": 26, "field": "sip.Status-Code", "value": "200"}
+  ],
+  "interpretation": "AI interpretation: according to skill #1, user1 completed the registration procedure with digest authentication: the initial challenge was followed by a credentialed REGISTER accepted with 200, and the later Expires 0 REGISTER was also accepted with 200.",
+  "next_check": null
+}

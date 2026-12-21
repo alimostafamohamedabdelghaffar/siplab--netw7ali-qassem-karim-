@@ -1,0 +1,47 @@
+{
+  "test_id": "wrong-password-user5",
+  "plan": ["01-registration"],
+  "findings": [
+    {
+      "skill": "01-registration",
+      "test_id": "wrong-password-user5",
+      "summary": "User5 sent credentials but the credentialed REGISTER was rejected with 401.",
+      "verdict": "fail",
+      "failure_stage": "authentication",
+      "confidence": 0.9,
+      "evidence": [
+        {"frame": 3, "field": "sip.auth.username", "value": "\"user5\""},
+        {"frame": 4, "field": "sip.Status-Code", "value": "401"}
+      ],
+      "rfc_ref": ["RFC 3261 §10.2", "RFC 3261 §22.2", "RFC 3261 §21.4.2"],
+      "next_check": "Compare the password of endpoint user5 in the PBX configuration with the client's account settings.",
+      "rationale": "Frame 1 was an unauthenticated REGISTER for user5, and frame 2 returned 401 MD5 challenge. Frame 3 retried REGISTER with credentials, and frame 4 returned 401. The initial challenge is a normal registration step, but an authenticated retry rejected with 401 indicates authentication failure. Suspected cause: the supplied password did not match the PBX credential.",
+      "registrations": [
+        {
+          "user": "user5",
+          "call_id": "MxXTbnrHKc",
+          "request_frames": [1, 3],
+          "challenge_frames": [2],
+          "final_frame": 4,
+          "final_status": "401",
+          "credentials_sent": true,
+          "digest_algorithm": "MD5",
+          "granted_expires": null,
+          "outcome": "auth_failed"
+        }
+      ]
+    }
+  ],
+  "overall_verdict": "fail",
+  "overall_failure_stage": "authentication",
+  "coverage": "complete",
+  "gaps": [],
+  "conflicts": [],
+  "facts": [
+    {"frame": 3, "field": "sip.auth.username", "value": "\"user5\""},
+    {"frame": 4, "field": "sip.Status-Code", "value": "401"}
+  ],
+  "interpretation": "AI interpretation: The credentialed REGISTER for user5 was rejected with 401. The initial 401 challenge was a normal step, while the credentialed retry remained rejected.",
+  "summary": "User5 authentication failed after a credentialed REGISTER received 401.",
+  "next_check": "Compare the password of endpoint user5 in the PBX configuration with the client's account settings."
+}
